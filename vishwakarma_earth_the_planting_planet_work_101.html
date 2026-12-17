@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishwakarma Earth · The Planting Planet &amp; Work 101 (v1.0 — Sum+Yog Living Atlas)</title>
+<meta name="description" content="A unified planetary development and liberation blueprint: blending The Planting Planet, Work 101, Komute Sahyogi, Sum+Yog, grown minerals, vertical optimization, disaster resilience, and gentle inclusion.">
+<style>
+  /* ===================== DESIGN TOKENS ===================== */
+  :root {
+    --bg: #0b110d;
+    --panel: #121b15;
+    --panel2: #18241c;
+    --line: #253429;
+    --ink: #eaf2ea;
+    --muted: #9fb3a2;
+    --dim: #6f8473;
+    --leaf: #7bc47f;
+    --leaf2: #aee0b0;
+    --soil: #8b6b4a;
+    --soil2: #cfa574;
+    --gold: #e0ab46;
+    --gold2: #f3c86f;
+    --teal: #40bba9;
+    --water: #5aa9c9;
+    --rose: #df7c7c;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    font-size: 15.5px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: var(--leaf2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, input, select, textarea { font-family: inherit; }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 640px) { .wrap { padding: 0 22px; } }
+
+  /* ===================== GENTLE / EASY MODE ===================== */
+  .gentle-summary {
+    display: none;
+    background: linear-gradient(135deg, rgba(123,196,127,0.14), rgba(64,187,169,0.08));
+    border: 1px solid rgba(123,196,127,0.45);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin: 0 0 20px;
+    color: var(--leaf2);
+    font-size: 14.5px;
+  }
+  .gentle-summary strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 15px; }
+  body.gentle-mode .gentle-summary { display: block; }
+  body.gentle-mode .dense-only { display: none !important; }
+  body.gentle-mode { font-size: 16.5px; line-height: 1.75; }
+
+  /* ===================== STICKY COMPACT HEADER ===================== */
+  header.top {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(11, 17, 13, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0 6px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+  .brand .mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--leaf2), var(--leaf) 48%, var(--soil) 100%);
+    display: grid;
+    place-items: center;
+    color: #0b110d;
+    font-weight: 900;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .brand .sub-brand { color: var(--muted); font-weight: 500; font-size: 12.5px; display: none; }
+  @media (min-width: 600px) { .brand .sub-brand { display: inline; } }
+
+  .gentle-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.18s ease;
+    white-space: nowrap;
+  }
+  .gentle-toggle:hover { border-color: var(--leaf); color: var(--ink); }
+  .gentle-toggle[aria-pressed="true"] {
+    background: rgba(123, 196, 127, 0.2);
+    border-color: var(--leaf);
+    color: var(--leaf2);
+  }
+  .gentle-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--dim);
+  }
+  .gentle-toggle[aria-pressed="true"] .gentle-dot {
+    background: var(--leaf);
+    box-shadow: 0 0 8px var(--leaf);
+  }
+
+  /* Horizontally scrollable pill nav */
+  nav.tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px 0 10px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  nav.tabs button {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: 0.15s ease;
+  }
+  nav.tabs button:hover { color: var(--ink); border-color: var(--leaf); }
+  nav.tabs button.active {
+    background: var(--leaf);
+    color: #0b110d;
+    border-color: var(--leaf);
+    font-weight: 700;
+  }
+
+  /* ===================== TYPOGRAPHY & SECTIONS ===================== */
+  .tab-panel { display: none; padding: 28px 0 46px; animation: fadeIn 0.22s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-size: clamp(25px, 4.5vw, 44px);
+    line-height: 1.12;
+    margin: 0 0 12px;
+    letter-spacing: -0.5px;
+  }
+  h1 .g { color: var(--leaf2); }
+  h2 {
+    font-size: clamp(20px, 2.8vw, 28px);
+    line-height: 1.2;
+    margin: 0 0 8px;
+    letter-spacing: -0.3px;
+  }
+  h3 { font-size: 16.5px; margin: 0 0 6px; color: var(--ink); }
+  h4 { font-size: 14.5px; margin: 0 0 5px; color: var(--ink); }
+  .lede { color: var(--muted); font-size: clamp(14.5px, 1.6vw, 18px); max-width: 820px; margin: 0 0 18px; }
+  .sub { color: var(--muted); margin: 0 0 18px; max-width: 820px; font-size: 14.5px; }
+  .block { margin-top: 32px; padding-top: 26px; border-top: 1px solid var(--line); }
+
+  /* ===================== CARDS & GRIDS ===================== */
+  .grid { display: grid; gap: 12px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 13.8px; }
+  .card p + p { margin-top: 8px; }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    border: 1px solid #2e4a33;
+    background: #132117;
+    color: var(--leaf2);
+  }
+  .tag.soil { color: var(--soil2); border-color: #4c3b25; background: #1e1710; }
+  .tag.gold { color: var(--gold2); border-color: #52401c; background: #211a0d; }
+  .tag.teal { color: var(--teal); border-color: #274c47; background: #10211f; }
+  .tag.water { color: var(--water); border-color: #254657; background: #101d24; }
+  .tag.rose { color: var(--rose); border-color: #522d2d; background: #221212; }
+
+  .callout {
+    padding: 15px 18px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    border-left: 3px solid var(--leaf);
+    background: #101b13;
+    margin: 16px 0;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .callout.rose { border-left-color: var(--rose); background: #1c1212; }
+  .callout.gold { border-left-color: var(--gold); background: #1d180e; }
+  .callout.water { border-left-color: var(--water); background: #101a20; }
+  .callout strong { color: var(--leaf2); }
+  .callout.rose strong { color: var(--rose); }
+  .callout.gold strong { color: var(--gold2); }
+  .callout.water strong { color: var(--water); }
+
+  /* ===================== SACRED WORKS BANNER ===================== */
+  .sacred-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 14px; }
+  .sacred-card {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--rose);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .sacred-card.s2 { border-top-color: var(--gold); }
+  .sacred-card.s3 { border-top-color: var(--leaf); }
+  .sacred-num { font-family: var(--mono); font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* ===================== FLOW / LOOP ===================== */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .flow .node {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .flow .node.hl { border-color: var(--gold); color: var(--gold2); background: #201a0e; }
+  .flow .node.hl2 { border-color: var(--leaf); color: var(--leaf2); background: #132117; }
+  .flow .arr { color: var(--leaf); font-weight: 800; }
+
+  /* ===================== TABLES ===================== */
+  .table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: var(--radius); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 520px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--panel2); color: var(--leaf2); font-family: var(--mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+  td { color: var(--muted); background: var(--panel); }
+  td strong { color: var(--ink); }
+  tr:last-child td { border-bottom: none; }
+
+  /* ===================== SUB-PILLS & INTERACTIVE BUTTONS ===================== */
+  .subnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
+  .pill-btn {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .pill-btn:hover { border-color: var(--leaf); color: var(--ink); }
+  .pill-btn.active { background: var(--leaf); color: #0b110d; border-color: var(--leaf); font-weight: 700; }
+
+  .sub-panel { display: none; }
+  .sub-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+  /* ===================== SEED ANATOMY ===================== */
+  .seed-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+  .seed-row { display: grid; grid-template-columns: 140px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .seed-row:last-child { border-bottom: none; }
+  .seed-k { font-family: var(--mono); font-size: 11.5px; color: var(--leaf2); text-transform: uppercase; letter-spacing: 0.8px; }
+  .seed-v { color: var(--muted); font-size: 14px; }
+  .seed-v strong { color: var(--ink); }
+  @media (max-width: 600px) { .seed-row { grid-template-columns: 1fr; gap: 3px; } }
+
+  /* ===================== VERTICAL 7-LAYER EXPLORER ===================== */
+  .vstack { display: grid; gap: 8px; }
+  .vlayer-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--leaf);
+    color: var(--ink);
+    padding: 11px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.15s;
+  }
+  .vlayer-btn:hover { border-color: var(--leaf2); }
+  .vlayer-btn.active { background: #192b1e; border-color: var(--leaf); }
+  .vlayer-btn span.lvl { font-family: var(--mono); font-size: 11px; color: var(--leaf2); }
+
+  /* ===================== FMEA CALCULATOR ===================== */
+  .fmea-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .slider-row { display: grid; gap: 6px; margin-bottom: 12px; }
+  .slider-head { display: flex; justify-content: space-between; font-size: 13.5px; }
+  .slider-head b { color: var(--leaf2); font-family: var(--mono); }
+  input[type="range"] { width: 100%; accent-color: var(--leaf); cursor: pointer; }
+  .rpn-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 14px;
+    margin: 6px 0 12px;
+  }
+
+  /* ===================== CANOPY ATLAS & ROLES ===================== */
+  .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .search-input, .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .search-input:focus, .form-input:focus, .form-select:focus, .form-textarea:focus {
+    outline: 2px solid var(--leaf);
+    border-color: transparent;
+  }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .filter-label { font-family: var(--mono); font-size: 11px; color: var(--dim); text-transform: uppercase; margin-right: 4px; }
+  .roles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 12px; }
+  .role-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    cursor: pointer;
+    transition: 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .role-card:hover { border-color: var(--leaf); transform: translateY(-2px); }
+  .role-card .grp { font-family: var(--mono); font-size: 10.5px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.8px; }
+  .role-card h4 { margin: 4px 0 6px; font-size: 15.5px; }
+  .role-card p { margin: 0 0 10px; color: var(--muted); font-size: 13.2px; }
+  .meta-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mpill {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .mpill.v { color: var(--gold2); border-color: #4f3f1d; background: #201a0d; }
+  .mpill.s { color: var(--teal); border-color: #274a45; background: #10201e; }
+  .mpill.b { color: var(--soil2); border-color: #4b3a24; background: #1d160f; }
+  .mpill.w { color: var(--leaf2); border-color: #2d4c32; background: #132117; }
+
+  /* ===================== MODAL ===================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 9, 6, 0.82);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--panel);
+    border: 1px solid var(--leaf);
+    border-radius: 16px;
+    max-width: 620px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .close-btn {
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .close-btn:hover { border-color: var(--rose); color: var(--rose); }
+
+  /* ===================== TIMELINE ===================== */
+  .timeline { position: relative; padding-left: 22px; margin-top: 14px; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(var(--leaf), var(--soil));
+  }
+  .tl { position: relative; margin-bottom: 16px; }
+  .tl::before {
+    content: "";
+    position: absolute;
+    left: -20px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--leaf);
+    border: 2px solid var(--bg);
+  }
+  .tl p { margin: 2px 0; color: var(--muted); font-size: 13.8px; }
+  .tl .ind { font-family: var(--mono); font-size: 11.5px; color: var(--teal); display: block; margin-top: 3px; }
+
+  /* ===================== ACTION BUTTONS & NEXT BAR ===================== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--leaf);
+    color: #0b110d;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn:hover { background: var(--leaf2); }
+  .btn.sec { background: var(--panel2); color: var(--ink); border: 1px solid var(--line); }
+  .btn.sec:hover { border-color: var(--leaf); }
+
+  .next-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ===================== TOAST ===================== */
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: #132417;
+    border: 1px solid var(--leaf);
+    color: var(--leaf2);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    z-index: 120;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 40px;
+    color: var(--dim);
+    font-size: 13px;
+  }
+  footer .frow { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== STICKY HEADER ===================== -->
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">वि</span>
+        <span>Vishwakarma Earth <span class="sub-brand">· The Planting Planet &amp; Work 101 (v1.0)</span></span>
+      </div>
+      <button id="gentleToggle" class="gentle-toggle" type="button" aria-pressed="false" title="Switch to calm, 1-minute summaries with dense tables hidden">
+        <span class="gentle-dot"></span>
+        <span>Gentle Mode</span>
+      </button>
+    </div>
+    <nav class="tabs" id="mainTabs" aria-label="Atlas Layers">
+      <button data-tab="vision" class="active">1. Vision &amp; Liberation</button>
+      <button data-tab="gentle">2. Gentle Start</button>
+      <button data-tab="sumyog">3. Sum+Yog &amp; Watershed</button>
+      <button data-tab="anatomy">4. Living Anatomy</button>
+      <button data-tab="vertical">5. Grown Earth &amp; Vertical</button>
+      <button data-tab="disaster">6. Disaster Shield</button>
+      <button data-tab="virtues">7. Virtues &amp; Quality</button>
+      <button data-tab="canopy">8. Canopy Atlas (49)</button>
+      <button data-tab="master">9. Master Plan &amp; Sources</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- =========================================================
+     TAB 1: VISION & LIBERATION
+     ========================================================= -->
+<section class="tab-panel active" id="tab-vision">
+  <div class="gentle-summary">
+    <strong>1-Minute Summary · Vision &amp; Liberation</strong>
+    Vishwakarma means the whole world working together in living harmony. Our biggest work is liberation (Moksha) from all suffering. First we heal, second we nourish, third we restore the ecosystem — and every honest job carries equal dignity.
+  </div>
+
+  <div class="eyebrow">Vishwakarma Earth · v1.0 · Sum+Yog Living Atlas</div>
+  <h1>We built a machine first.<br>This is the <span class="g">living Vishwakarma plan</span>.</h1>
+  <p class="lede">An ecological work atlas and planetary liberation blueprint in four dimensions — length, breadth, depth, and time. <strong>Vishwakarma</strong> is how the entire world works in living harmony: not a filing cabinet imposed from above, but a planting planet grown from soil, seed, root, and shared movement.</p>
+
+  <div class="callout rose">
+    <strong>The v0.1 Blunder, Named Plainly:</strong> Our first version was a construction machine — grids, coordinates, and formal taxonomies imposed from above. A planting plan grows from below: soil first, seed second, canopy last. The formal registry (ISCO-08) is only the trellis; the informal, unrecorded majority of work on Earth is the living soil.
+  </div>
+
+  <!-- THE BIGGEST WORK: MOKSHA -->
+  <div class="block">
+    <div class="eyebrow">The Biggest Work · Moksha</div>
+    <h2>Liberation from all suffering and bondage.</h2>
+    <p class="sub">Before productivity, before markets, before titles: the highest work of humanity is <strong>Moksha</strong> — liberating ourselves and all beings from every form of physical, mental, social, and ecological suffering and bondage. All physical craft is a vehicle for this liberation.</p>
+
+    <div class="sacred-grid">
+      <div class="sacred-card">
+        <div class="sacred-num">First Work · Priority 1</div>
+        <h3>1. Healing</h3>
+        <p style="color:var(--muted);font-size:14px;margin:6px 0 0;">Removing physical disabilities, preventable diseases, chronic suffering, mental health struggles, confusion, fear, hate, greed, exploitation, and abuse. A wounded world cannot build until it is healed.</p>
+      </div>
+      <div class="sacred-card s2">
+        <div class="sacred-num">Second Work · Priority 2</div>
+        <h3>2. Nourishing</h3>
+        <p style="color:var(--muted);font-size:14px;margin:6px 0 0;">Living water, nutrient-dense organic food, grown bioavailable minerals, warmth, safe shelter, and calm mental peace — so no body or mind is starved into desperation.</p>
+      </div>
+      <div class="sacred-card s3">
+        <div class="sacred-num">Third Work · Priority 3</div>
+        <h3>3. Ecosystem Betterment</h3>
+        <p style="color:var(--muted);font-size:14px;margin:6px 0 0;">Restoring living soil, forests, watersheds, biodiversity, and climate balance alongside everyday physical craft — leaving every place richer than we found it.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 MISSES OF v0.1 -->
+  <div class="block dense-only">
+    <div class="eyebrow">Layer 0 · Organic Corrections</div>
+    <h2>The 9 Misses of v0.1 &amp; Their Corrections</h2>
+    <div class="grid g3">
+      <div class="card"><span class="tag soil">Miss 1</span><h4>Machine, not organism</h4><p>Replaced rigid coordinates with root, stem, leaf, fruit, and seed.</p></div>
+      <div class="card"><span class="tag soil">Miss 2</span><h4>Two dimensions, not four</h4><p>Expanded V/H grids into Length, Breadth, Depth, and Time.</p></div>
+      <div class="card"><span class="tag soil">Miss 3</span><h4>Left out the soil</h4><p>Informal, unrecorded work is now Layer 1 — not an afterthought.</p></div>
+      <div class="card"><span class="tag soil">Miss 4</span><h4>Left out the seed</h4><p>One complete role grown all the way through before planting a forest.</p></div>
+      <div class="card"><span class="tag soil">Miss 5</span><h4>Left out the seasons</h4><p>Replaced clocks with preparation, planting, growth, harvest, rest, and fallow.</p></div>
+      <div class="card"><span class="tag soil">Miss 6</span><h4>Left out pests &amp; pollinators</h4><p>Named countermeasures for dumping/prestige and support for teachers/repairers.</p></div>
+      <div class="card"><span class="tag soil">Miss 7</span><h4>Left out the watershed</h4><p>Movement (Komute Sahyogi) now comes before categories — unreachable roles are seeds on rock.</p></div>
+      <div class="card"><span class="tag soil">Miss 8</span><h4>Left out the root system</h4><p>Unrecorded oral skill chains and urgent elder knowledge are now prioritized.</p></div>
+      <div class="card"><span class="tag soil">Miss 9</span><h4>Left out harvest &amp; seed-saving</h4><p>Every role now asks: who eats, who is excluded, and how does the knowledge outlive us?</p></div>
+    </div>
+  </div>
+
+  <!-- WORK 101 CH 1 -->
+  <div class="block">
+    <div class="eyebrow">Work 101 · Chapter 1</div>
+    <h2>What work means today — and the 10 gifts of good work</h2>
+    <p class="sub">Imagine a visitor from another world watching us work. They would see millions busy from dawn to night, tired and anxious, competing for resources that already exist in abundance. Work has drifted into a tool for control and display. Good work was meant to give ten gifts:</p>
+
+    <div class="gentle-summary" style="margin-bottom:14px;">
+      <strong>1-Minute Summary · Work Today vs. Living Work</strong>
+      Today’s work often causes burnout, fear, hazards, and abuse. Vishwakarma work is safe, exciting, and nourishing — spreading care so naturally that others want to join without ever being forced.
+    </div>
+
+    <div class="grid g2" style="margin:16px 0;">
+      <div class="card" style="border-left:3px solid var(--rose);background:#181212;">
+        <span class="tag rose">What Work Is Today · Named Plainly</span>
+        <h3>Burnout, Hazards &amp; Coercive Control</h3>
+        <ul style="margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13.8px;line-height:1.65;">
+          <li><strong>Burnout, stress, fear, trauma &amp; greed:</strong> Chronic exhaustion and systemic evils normalized as “productivity.”</li>
+          <li><strong>Unsafe &amp; hazardous conditions:</strong> Work done without protective gear, hazard scans, or physical safety.</li>
+          <li><strong>Workplace abuse &amp; domination:</strong> Humiliation, bullying, exploitation, and top-down coercive control.</li>
+          <li><strong>Zero checkpoints or defect checks:</strong> Mistakes are hidden out of fear instead of caught and healed.</li>
+          <li><strong>Severed from meaning:</strong> Cut off from Ikigai, FMEA, safety, and basic human dignity.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:3px solid var(--leaf);background:#121f16;">
+        <span class="tag">What Work Should Be · The Living Correction</span>
+        <h3>Exciting, Attractive &amp; Deeply Nourishing</h3>
+        <ul style="margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13.8px;line-height:1.65;">
+          <li><strong>Exciting, attractive &amp; nourishing:</strong> Work that renews vitality, curiosity, and inner peace.</li>
+          <li><strong>Spreading development &amp; upliftment:</strong> Every task lifts the worker, the recipient, and the ecosystem together.</li>
+          <li><strong>Zero abuse, hazards &amp; domination:</strong> Protected by clear safety checks, consent, and equal dignity.</li>
+          <li><strong>Built on honest checkpoints:</strong> Defects and risks are caught early without blame (FMEA &amp; Jidoka).</li>
+          <li><strong>Triggers natural contribution:</strong> Joy, dignity, and visible care inspire others to contribute willingly — never through coercion.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin:14px 0 22px;">
+      <div class="eyebrow" style="margin-bottom:4px;">The Natural Contribution Ripple</div>
+      <div class="flow">
+        <span class="node">Safe &amp; Abuse-Free Work</span>
+        <span class="arr">→</span>
+        <span class="node hl2">Exciting, Attractive &amp; Nourishing</span>
+        <span class="arr">→</span>
+        <span class="node">Upliftment &amp; Care Shared</span>
+        <span class="arr">→</span>
+        <span class="node hl">Triggers Others to Contribute Naturally</span>
+        <span class="arr">→</span>
+        <span class="node hl2">Collective Vishwakarma Harmony</span>
+      </div>
+    </div>
+
+    <div class="grid g4">
+      <div class="card"><span class="tag">Gift 1</span><h4>Fitness</h4><p>Healthy movement of body and breath.</p></div>
+      <div class="card"><span class="tag">Gift 2</span><h4>Freshness</h4><p>Renewal of energy rather than burnout.</p></div>
+      <div class="card"><span class="tag">Gift 3</span><h4>Clearer conscience</h4><p>Honest livelihood that harms no one.</p></div>
+      <div class="card"><span class="tag">Gift 4</span><h4>Consciousness</h4><p>Awareness of self, others, and consequence.</p></div>
+      <div class="card"><span class="tag">Gift 5</span><h4>Developing &amp; guiding others</h4><p>Passing mastery forward generously.</p></div>
+      <div class="card"><span class="tag">Gift 6</span><h4>Relevance</h4><p>Meeting a real need in your place and time.</p></div>
+      <div class="card"><span class="tag">Gift 7</span><h4>Perfection</h4><p>Careful craft without ego or sloppiness.</p></div>
+      <div class="card"><span class="tag">Gift 8</span><h4>Care for the ecosystem</h4><p>Regenerating soil, water, and air.</p></div>
+      <div class="card"><span class="tag">Gift 9</span><h4>Wider spectrum of life</h4><p>Meeting diverse people and living worlds.</p></div>
+      <div class="card"><span class="tag">Gift 10</span><h4>Staying up to date</h4><p>Continuous, humble learning across seasons.</p></div>
+    </div>
+  </div>
+
+  <!-- WORK 101 CH 2 -->
+  <div class="block">
+    <div class="eyebrow">Work 101 · Chapter 2</div>
+    <h2>Any work is work — zero prestige-ranking</h2>
+    <p class="sub">Society has sorted work into noble and lowly. That sorting may be the biggest obstacle to liberation. Cleaning a street, clearing a drain, fixing a pipe, growing rice, teaching a child, and writing code are all work that someone needs. The atlas has <strong>no top and no bottom</strong>.</p>
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag gold">Bhagavad Gita · 2.50 &amp; 2.47</span>
+        <h3>Skill in action, free of ego</h3>
+        <p>“Yoga is skill in action” (2.50), and we have a right to action, not to anxious attachment to its fruits (2.47). Work done this way does not need to prove superiority to anyone.</p>
+      </div>
+      <div class="card">
+        <span class="tag gold">Mahatma Gandhi · Bread Labour</span>
+        <h3>Equal dignity for every hand</h3>
+        <p>Gandhi called everyday physical work “bread labour” and held that everyone should do some of it — sanitation included. Dignity means the exact same respect for the person who cleans as for the person who leads.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="next-bar">
+    <span style="color:var(--dim);font-size:13px;">Layer 1 of 9 · Vision &amp; Liberation</span>
+    <button class="btn" onclick="switchTab('gentle')">Next Layer: Gentle Start →</button>
+  </div>
+</section>
+
+<!-- =========================================================
+     TAB 2: GENTLE START (INCLUSION)
+     ========================================================= -->
+<section class="tab-panel" id="tab-gentle">
+  <div class="gentle-summary">
+    <strong>1-Minute Summary · Gentle Start</strong>
+    If you feel tired, weak, stuck, or “lazy,” you are not broken. Tap how you feel below to get a gentle 3-step micro-plan with zero shame.
+  </div>
+
+  <div class="eyebrow">Universal Inclusion · Leaving No One Behind</div>
+  <h2>Gentle Start: For the tired, overwhelmed, weak, or “lazy”.</h2>
+  <p class="sub">A true Vishwakarma system works for everyone — including people who are exhausted, unwell, neurodivergent, unlettered, or who struggle to understand complex plans.</p>
+
+  <div class="callout gold">
+    <strong>Reframing “Laziness” and “Weakness”:</strong> What society shames as laziness or slowness is almost always unhealed exhaustion, mineral/nutrient deficiency, chronic fear, trauma, confusion, or systems made unnecessarily complicated. We do not scold a dry plant for not blooming; we give it water, shade, and time.
+  </div>
+
+  <!-- INTERACTIVE STATE COMPASS -->
+  <div class="block">
+    <div class="eyebrow">Interactive Compass</div>
+    <h3>Where are you right now? Tap one:</h3>
+    <div class="subnav" id="stateButtons">
+      <button class="pill-btn active" data-state="exhausted">Exhausted / Unwell</button>
+      <button class="pill-btn" data-state="confused">Confused / Stuck</button>
+      <button class="pill-btn" data-state="low">Low Energy / Unmotivated</button>
+      <button class="pill-btn" data-state="ready">Ready to Help / Teach</button>
+    </div>
+
+    <div class="card" id="stateOutput" style="border-color:var(--leaf);background:var(--panel2);">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- UNIVERSAL ACCESSIBILITY DESIGN RULES -->
+  <div class="block">
+    <div class="eyebrow">Accessibility Architecture</div>
+    <h2>How we design work so everyone can join</h2>
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag teal">Rule 1 · Show, Don’t Lecture</span>
+        <h4>Visual &amp; hands-on first</h4>
+        <p>Replace dense manuals with 3-step visual cards, colour-coded tools (poka-yoke), and learning by watching and doing beside a calm companion.</p>
+      </div>
+      <div class="card">
+        <span class="tag teal">Rule 2 · Pace Without Shame</span>
+        <h4>Micro-steps count</h4>
+        <p>Five honest minutes of watering a plant, sorting recyclables, or listening to an elder is valid work. Consistency grows gently after healing.</p>
+      </div>
+      <div class="card">
+        <span class="tag teal">Rule 3 · Buddy Pairing (Sahyogi)</span>
+        <h4>No one walks alone</h4>
+        <p>Pair someone who is strong in a skill with someone who is recovering or learning. The strong one learns patience; the weak one gains confidence.</p>
+      </div>
+      <div class="card">
+        <span class="tag teal">Rule 4 · Time-Saving Stacking</span>
+        <h4>One action, many benefits</h4>
+        <p>Design daily habits so one simple movement heals the body, grows food, and connects neighbours — saving time and mental energy for everyone.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="next-bar">
+    <button class="btn sec" onclick="switchTab('vision')">← Vision &amp; Liberation</button>
+    <button class="btn" onclick="switchTab('sumyog')">Next Layer: Sum+Yog &amp; Watershed →</button>
+  </div>
+</section>
+
+<!-- =========================================================
+     TAB 3: SUM+YOG & WATERSHED
+     ========================================================= -->
+<section class="tab-panel" id="tab-sumyog">
+  <div class="gentle-summary">
+    <strong>1-Minute Summary · Sum+Yog &amp; Watershed</strong>
+    Sahyog is planned teamwork. Sanyog is lucky timing. Sum+Yog is the missing link that blends both into balance so no effort is wasted. Movement (Komute Sahyogi) is the water that carries skills to where they are needed.
+  </div>
+
+  <div class="eyebrow">Work 101 · Chapter 7 &amp; Layer 4 · The Missing Link</div>
+  <h2>Komute Sahyogi, Sum+Yog &amp; the Watershed</h2>
+  <p class="sub">Movement treated as a shared resource, with people moving together so each one grows. Each word below gives the firm dictionary meaning first, followed by the project’s living reading.</p>
+
+  <!-- ETYMOLOGY CARDS -->
+  <div class="grid g3">
+    <div class="card" style="border-left:3px solid var(--gold);">
+      <span class="tag gold">Komute</span>
+      <h4>Daily exchange in motion</h4>
+      <p><strong>Dictionary:</strong> Latin <em>commutare</em> (to exchange altogether); shares <em>com-</em> (“together”) with community.</p>
+      <p><strong>Reading:</strong> The daily living exchange between people, places, and their work.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--gold);">
+      <span class="tag gold">Kaam</span>
+      <h4>Work as the way</h4>
+      <p><strong>Dictionary:</strong> Hindi word for work or action.</p>
+      <p><strong>Reading:</strong> Work is the second priority — the practical field where virtue is practised and shared.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--gold);">
+      <span class="tag gold">Sahyogi</span>
+      <h4>Companion in common work</h4>
+      <p><strong>Dictionary:</strong> Sanskrit <em>sah</em> (“together”) + <em>yuj</em> (“to join”).</p>
+      <p><strong>Reading:</strong> Deliberate, intentional cooperation — walking beside another so neither falls.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--gold);">
+      <span class="tag gold">Sanyog</span>
+      <h4>Organic convergence</h4>
+      <p><strong>Dictionary:</strong> Sanskrit <em>samyoga</em> (union/conjunction); Hindi: coincidence.</p>
+      <p><strong>Reading:</strong> The living meetings and right timing that no top-down plan can fully engineer.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--leaf);background:#142218;">
+      <span class="tag">Sum+Yog · The Missing Aspect</span>
+      <h4>Harmonized totality &amp; balance</h4>
+      <p><strong>Synthesis:</strong> <em>Sama</em> (equilibrium) + <em>Sum</em> (all efforts adding up without cancelling out or leaving the weak behind) + <em>Yog</em> (skill in action &amp; union).</p>
+      <p><strong>Reading:</strong> Syncing intentional <strong>Sahyog</strong> with organic <strong>Sanyog</strong> so every hand, season, and resource aligns with zero waste.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--water);">
+      <span class="tag water">Yug</span>
+      <h4>The era &amp; long timing</h4>
+      <p><strong>Dictionary:</strong> An age or epoch.</p>
+      <p><strong>Reading:</strong> Asking which skills the world needs now, which it will need in the coming age, and what must be preserved.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--teal);">
+      <span class="tag teal">Komunity · Com- (“Together”)</span>
+      <h4>Rooted, non-dominating belonging</h4>
+      <p><strong>Pillar:</strong> People rooted together in shared dignity, mutual care, and equal respect — replacing isolation, fear, and rigid hierarchy.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--teal);">
+      <span class="tag teal">Communication · Com- (“Together”)</span>
+      <h4>Honest, abuse-free dialogue</h4>
+      <p><strong>Pillar:</strong> Calm, clear exchange across roles, skills, and places — listening first, zero fear, zero hidden defects, and zero manipulation.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--teal);">
+      <span class="tag teal">Community Commission · Co-Mission</span>
+      <h4>Shared purpose for the commons</h4>
+      <p><strong>Pillar:</strong> Work entrusted for collective upliftment with transparent stewardship and fair sharing — replacing private greed and top-down orders.</p>
+    </div>
+  </div>
+
+  <!-- COMPLETE FORMULA FLOW -->
+  <div class="block">
+    <div class="eyebrow">The Complete Living Formula</div>
+    <div class="flow">
+      <span class="node">Komute (movement)</span>
+      <span class="arr">+</span>
+      <span class="node">Kaam (dignified work)</span>
+      <span class="arr">+</span>
+      <span class="node">[Komunity · Communication · Community Commission]</span>
+      <span class="arr">+</span>
+      <span class="node">Sahyogi (joined effort)</span>
+      <span class="arr">→</span>
+      <span class="node">Sanyog (generative meetings)</span>
+      <span class="arr">→</span>
+      <span class="node hl">Sum+Yog (whole-system sync)</span>
+      <span class="arr">→</span>
+      <span class="node hl2">Yug (timing across eras)</span>
+      <span class="arr">→</span>
+      <span class="node hl2">Vishwakarma &amp; Moksha</span>
+    </div>
+    <p class="sub" style="margin-top:8px;">Dictionary meanings are firm; the synthesis between them is offered as a practical lens for aligning human effort.</p>
+  </div>
+
+  <!-- WATERSHED -->
+  <div class="block">
+    <div class="eyebrow">Layer 4 · Watershed</div>
+    <h2>Movement first, categories second.</h2>
+    <p class="sub">A planting plan is laid out by water — where it falls, runs, and collects. The watershed of work is movement. A role in a place no one can reach is a seed on bare rock.</p>
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag water">Three-Layer Map</span>
+        <h4>Where people, work, and need meet</h4>
+        <p>We map (1) where people are, (2) where work is, and (3) where unhealed need is. The gaps between them are the planting sites, and the routes connecting them are built first.</p>
+      </div>
+      <div class="card">
+        <span class="tag water">Every Journey Carries a Virtue</span>
+        <h4>Small yog on the road</h4>
+        <p>A shared ride is daily practice in punctuality, care, and trust. A teacher reaches a village; a repairer reaches a broken pump; a farmer reaches a fair market.</p>
+      </div>
+    </div>
+    <div class="callout water">
+      <strong>The Honest Line:</strong> Free movement does not make food and shelter free on its own. Turning shared movement into universal food and shelter requires real local plans for farming, organic building, and fair sharing — one place at a time.
+    </div>
+  </div>
+
+  <div class="next-bar">
+    <button class="btn sec" onclick="switchTab('gentle')">← Gentle Start</button>
+    <button class="btn" onclick="switchTab('anatomy')">Next Layer: Living Anatomy →</button>
+  </div>
+</section>
+
+<!-- =========================================================
+     TAB 4: LIVING ANATOMY
+     ========================================================= -->
+<section class="tab-panel" id="tab-anatomy">
+  <div class="gentle-summary">
+    <strong>1-Minute Summary · Living Anatomy</strong>
+    Every role is a living plant with four dimensions (Length, Breadth, Depth, Time), grown from local soil and unrecorded root knowledge, following natural seasons including rest (fallow).
+  </div>
+
+  <div class="eyebrow">Layers 1–3 &amp; 6–10 · Ecological Structure</div>
+  <h2>Living Anatomy of the Planting Planet</h2>
+  <p class="sub">Explore the internal layers of the atlas using the sub-tabs below.</p>
+
+  <div class="subnav" id="anatomyTabs">
+    <button class="pill-btn active" data-sub="ana-dims">1. Four Dimensions</button>
+    <button class="pill-btn" data-sub="ana-soil">2. Soil &amp; Root</button>
+    <button class="pill-btn" data-sub="ana-seed">3. Complete Seed</button>
+    <button class="pill-btn" data-sub="ana-seasons">4. Seasons, Pests &amp; Pollinators</button>
+    <button class="pill-btn" data-sub="ana-harvest">5. Harvest, Succession &amp; Yug</button>
+  </div>
+
+  <!-- SUB 1: FOUR DIMENSIONS -->
+  <div class="sub-panel active" id="ana-dims">
+    <div class="grid g4">
+      <div class="card" style="border-top:3px solid var(--leaf);"><span class="tag">Length</span><h4>The chain walked</h4><p>Entry → practice → mastery → transition → succession → exit. Measured in years and generations.</p></div>
+      <div class="card" style="border-top:3px solid var(--soil);"><span class="tag soil">Breadth</span><h4>Spectrum of roles</h4><p>Formal, informal, local variants, and emerging — in the language people actually speak.</p></div>
+      <div class="card" style="border-top:3px solid var(--teal);"><span class="tag teal">Depth</span><h4>The interior &amp; footprint</h4><p>Skill, virtue, consciousness, and ecological impact on the place.</p></div>
+      <div class="card" style="border-top:3px solid var(--water);"><span class="tag water">Time</span><h4>Fourth dimension</h4><p>Daily rhythm, annual season, generational handover, and the era (Yug).</p></div>
+    </div>
+
+    <div class="dense-only" style="margin-top:20px;">
+      <h4>The Six Stations of Length</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Station</th><th>What it asks</th><th>What the atlas records</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Entry</strong></td><td>How does a person first begin?</td><td>Apprenticeship, family, self-taught, gentle micro-entry, migration</td></tr>
+            <tr><td><strong>Practice</strong></td><td>What is the daily/seasonal rhythm?</td><td>Dawn-to-dusk shape, tools, companions, rest windows</td></tr>
+            <tr><td><strong>Mastery</strong></td><td>What does “good” look like after 10 years?</td><td>Who recognises it, what subtle problems they can prevent</td></tr>
+            <tr><td><strong>Transition</strong></td><td>Where does this role lead next?</td><td>Adjacent roles, transferable skills, cross-pollination</td></tr>
+            <tr><td><strong>Succession</strong></td><td>How does the person hand it on?</td><td>Who they teach, urgent maps written down, what dies with them</td></tr>
+            <tr><td><strong>Exit</strong></td><td>How does a person leave with dignity?</td><td>Retirement, injury, healing rest — and what the community owes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h4 style="margin-top:18px;">The Four Strata of Depth</h4>
+    <div class="grid g4">
+      <div class="card"><span class="tag soil">Stratum 1</span><h4>Skill</h4><p>One buildable, measurable skill per role with a learn-practise-teach loop.</p></div>
+      <div class="card"><span class="tag gold">Stratum 2</span><h4>Virtue</h4><p>Primary + secondary virtue, with a contested flag when people disagree.</p></div>
+      <div class="card"><span class="tag teal">Stratum 3</span><h4>Consciousness</h4><p>What the work reveals about self, others, and consequence.</p></div>
+      <div class="card"><span class="tag">Stratum 4</span><h4>Place</h4><p>What the work does to local soil, water, air, and community health.</p></div>
+    </div>
+  </div>
+
+  <!-- SUB 2: SOIL & ROOT -->
+  <div class="sub-panel" id="ana-soil">
+    <h3>Layer 1: Soil Samples (Listening Before Taxonomy)</h3>
+    <div class="grid g2" style="margin-top:10px;">
+      <div class="card"><span class="tag soil">Village · Monsoon</span><h4>Unrecorded rural soil</h4><p>Subsistence farming, seasonal migration, well repair, midwifery, cattle care, grain storage, monsoon roof repair.</p></div>
+      <div class="card"><span class="tag soil">City Ward · Pre-Dawn</span><h4>Work before the formal day</h4><p>Street vending, waste picking, night sweeping, domestic work, delivery, auto repair, tea stalls, temple cleaning.</p></div>
+      <div class="card"><span class="tag soil">Coastal Town · Harvest</span><h4>Tide &amp; season rhythms</h4><p>Fishing crews, net mending, ice carrying, boat repair, market sorting, salt panning.</p></div>
+      <div class="card"><span class="tag soil">Hill Hamlet · Winter</span><h4>Thick informal knowledge</h4><p>Forest produce collection, terrace repair, wool work, health visiting, mountain road maintenance.</p></div>
+    </div>
+    <div class="callout gold">
+      <strong>Consent Protocol (Root-Mapping):</strong> The root-mapper is a guest, not an extractor. Consent is the first tool. What is recorded belongs to the people who said it first. We record oral chains (who taught whom) and urgent knowledge (drain maps, soil recipes, tool tricks) before elders pass.
+    </div>
+  </div>
+
+  <!-- SUB 3: COMPLETE SEED -->
+  <div class="sub-panel" id="ana-seed">
+    <h3>Layer 2: One Complete Seed — Sanitation Worker</h3>
+    <p class="sub">Before planting a million roles, one seed is grown all the way through as the template.</p>
+    <div class="seed-box">
+      <div class="seed-row"><div class="seed-k">Root · Source</div><div class="seed-v">A <strong>sanitation worker</strong> in a ward where the drain is older than the people who clean it. Taught through an unrecorded 14-year chain of ward elders.</div></div>
+      <div class="seed-row"><div class="seed-k">Stem · Skill Path</div><div class="seed-v">Learn drain map → practise safe entry &amp; protective gear → teach new worker 3 checkpoints → measure blockages cleared &amp; infections avoided → repeat.</div></div>
+      <div class="seed-row"><div class="seed-k">Leaf · Practice</div><div class="seed-v">Pre-dawn start; protective gear; safe clearing sequence; handover to next shift; walk home with dignity through the clean street.</div></div>
+      <div class="seed-row"><div class="seed-k">Flower · Virtue</div><div class="seed-v"><strong>Dignity</strong> (primary) and <strong>Responsibility</strong> (secondary). <em>Contested flag:</em> many workers name <strong>Courage</strong> as primary.</div></div>
+      <div class="seed-row"><div class="seed-k">Fruit · Harvest</div><div class="seed-v">Clean drains, prevented disease, walkable streets after rain. Public health shared with everyone on the street.</div></div>
+      <div class="seed-row"><div class="seed-k">Seed · Teaching</div><div class="seed-v">Trains the next worker in 3 checkpoints + 1 poka-yoke (a tool fitting only the correct valve).</div></div>
+      <div class="seed-row"><div class="seed-k">Death · Urgent</div><div class="seed-v">The unwritten drain map in their head. If not recorded with consent, the ward pays in floods and illness.</div></div>
+      <div class="seed-row"><div class="seed-k">Fallow · Rest</div><div class="seed-v">Rests in dry season while the worker shifts to masonry, farming, or care. The atlas respects fallow rest.</div></div>
+    </div>
+  </div>
+
+  <!-- SUB 4: SEASONS, PESTS & POLLINATORS -->
+  <div class="sub-panel" id="ana-seasons">
+    <h3>Layer 6: The Six Seasons</h3>
+    <div class="grid g3" style="margin-bottom:22px;">
+      <div class="card"><span class="tag water">1. Preparation</span><h4>Soil survey</h4><p>Listen with consent before recording.</p></div>
+      <div class="card"><span class="tag water">2. Planting</span><h4>New roles</h4><p>Full seed entries, never shallow stubs.</p></div>
+      <div class="card"><span class="tag water">3. Growth</span><h4>Review &amp; refine</h4><p>Verify sources, flag contested virtues, add local names.</p></div>
+      <div class="card"><span class="tag water">4. Harvest</span><h4>Public review</h4><p>Share what grew, what was corrected, what was lost.</p></div>
+      <div class="card"><span class="tag water">5. Rest / Fallow</span><h4>Deliberate pause</h4><p>Allow seasonal roles and tired people to rest without pressure.</p></div>
+      <div class="card"><span class="tag water">6. Seed-Saving</span><h4>Archive</h4><p>Preserve endangered craft maps and local names.</p></div>
+    </div>
+
+    <h3>Layer 7: Pests (with Countermeasures) &amp; Pollinators (with Support)</h3>
+    <div class="grid g2" style="margin-top:10px;">
+      <div class="card"><span class="tag rose">Pest · Dumping</span><p>Unverified mass entries → <strong>Counter:</strong> volume cap; review cost covered first.</p></div>
+      <div class="card"><span class="tag rose">Pest · Prestige-Ranking</span><p>Sorting work into noble/lowly → <strong>Counter:</strong> no top or bottom in the atlas.</p></div>
+      <div class="card"><span class="tag rose">Pest · Virtue-Washing</span><p>Flattering labels without truth → <strong>Counter:</strong> contested flags &amp; published debates.</p></div>
+      <div class="card"><span class="tag rose">Pest · Stale / Duplicates / Extraction</span><p>Old data, copies, unconsented scraping → <strong>Counter:</strong> cadence stamps, 3-collision checks, strict consent.</p></div>
+      <div class="card"><span class="tag">Pollinators · Teachers &amp; Local Namers</span><p>Carry skill &amp; living language → <strong>Support:</strong> credited as seed-savers; local names are first-class fields.</p></div>
+      <div class="card"><span class="tag">Pollinators · Repairers, Migrants &amp; Movers</span><p>Extend tool life &amp; cross-pollinate skills → <strong>Support:</strong> mapped routes, transition paths, right-to-repair priority.</p></div>
+    </div>
+  </div>
+
+  <!-- SUB 5: HARVEST, SUCCESSION & YUG -->
+  <div class="sub-panel" id="ana-harvest">
+    <h3>Layers 8–10: Harvest, Succession &amp; The Coming Yug</h3>
+    <div class="grid g3" style="margin-top:10px;">
+      <div class="card"><span class="tag">Harvest · Who Eats?</span><h4>Nurse · Farmer · Sanitation</h4><p>Nurse → health (fair sharing: mobile visits). Farmer → food (local markets &amp; storage). Sanitation → public health (PPE &amp; dignity).</p></div>
+      <div class="card"><span class="tag teal">Succession · Outliving Planters</span><h4>Open &amp; forkable</h4><p>No one owns this catalogue. Every urgent record has a successor; every maintainer transition is planned.</p></div>
+      <div class="card"><span class="tag gold">Yug · The Seed Bank</span><h4>Keeping needed skills alive</h4><p>Roles the market abandons (seed-saving, local repair, home care, remote sanitation) are preserved deliberately for the coming age.</p></div>
+    </div>
+  </div>
+
+  <div class="next-bar">
+    <button class="btn sec" onclick="switchTab('sumyog')">← Sum+Yog &amp; Watershed</button>
+    <button class="btn" onclick="switchTab('vertical')">Next Layer: Grown Earth &amp; Vertical →</button>
+  </div>
+</section>
+
+<!-- =========================================================
+     TAB 5: GROWN EARTH & VERTICAL OPTIMIZATION
+     ========================================================= -->
+<section class="tab-panel" id="tab-vertical">
+  <div class="gentle-summary">
+    <strong>1-Minute Summary · Grown Earth &amp; Vertical</strong>
+    Instead of destructive mining and plastic, we grow living minerals in soil, build with fast-cycle bamboo/hemp/wood, and stack 7 vertical layers of food and shade to save space and time.
+  </div>
+
+  <div class="eyebrow">Material Regeneration &amp; Space-Time Optimization</div>
+  <h2>Grown Minerals, Organic Materials &amp; Vertical Stacking</h2>
+  <p class="sub">Healing the planet means shifting from extractive mining and synthetic plastics to <strong>grown minerals, organic wood, organic fiber, and vertical space optimization</strong>.</p>
+
+  <!-- GROWN MINERALS & ORGANIC PRODUCTS -->
+  <div class="grid g3">
+    <div class="card">
+      <span class="tag soil">Grown &amp; Bio-Minerals</span>
+      <h3>Living Mineral Cycles</h3>
+      <p><strong>Soil Remineralization:</strong> Basalt rock dust, trace sea minerals, biochar, and vermicompost feed mycorrhizal fungi, which unlock bioavailable trace minerals into roots.</p>
+      <p><strong>Bio-Grown:</strong> Biogenic silica from bamboo &amp; rice husk; bio-calcium from shells &amp; microbial calcite. Mineral-dense food is preventive medicine.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Organic Wood &amp; Fiber</span>
+      <h3>Grown Structure &amp; Cloth</h3>
+      <p><strong>Organic Wood:</strong> Fast-cycle agroforestry timber, structural bamboo, coppiced groves, finished with non-toxic natural oils and earth-lime.</p>
+      <p><strong>Organic Fiber:</strong> Hemp, flax/linen, banana-stem, nettle, coir, sisal, organic cotton, and mycelium composites — replacing plastics and returning cleanly to soil.</p>
+    </div>
+    <div class="card">
+      <span class="tag teal">Organic Products</span>
+      <h3>Zero-Waste Closed Loops</h3>
+      <p>Bio-enzyme cleaners from citrus peels, earth-lime breathable plasters, compostable leaf/fiber packaging, and repairable hand tools that never poison watersheds.</p>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE 7-LAYER VERTICAL EXPLORER -->
+  <div class="block">
+    <div class="eyebrow">Interactive Explorer · Space-Saving Architecture</div>
+    <h2>7-Layer Vertical Food-Forest &amp; Living Stack</h2>
+    <p class="sub">Why use 1 unit of flat land for 1 crop when nature stacks 7 layers in the same footprint? Tap any vertical layer to inspect its role:</p>
+    <div class="grid g2" style="align-items:start;">
+      <div class="vstack" id="verticalStack">
+        <button class="vlayer-btn active" data-v="7"><span>7. Emergent Canopy · Timber &amp; Solar Shade</span><span class="lvl">TOP</span></button>
+        <button class="vlayer-btn" data-v="6"><span>6. Fruit &amp; Nut Sub-Canopy</span><span class="lvl">HIGH</span></button>
+        <button class="vlayer-btn" data-v="5"><span>5. Medicinal Shrubs &amp; Pollinators</span><span class="lvl">MID</span></button>
+        <button class="vlayer-btn" data-v="4"><span>4. Organic Fiber &amp; Herb Layer</span><span class="lvl">LOW-MID</span></button>
+        <button class="vlayer-btn" data-v="3"><span>3. Nitrogen-Fixing Ground Cover</span><span class="lvl">SURFACE</span></button>
+        <button class="vlayer-btn" data-v="2"><span>2. Rhizosphere · Roots &amp; Grown Minerals</span><span class="lvl">BELOW</span></button>
+        <button class="vlayer-btn" data-v="1"><span>1. Vertical Climbers, Living Walls &amp; Gravity Water</span><span class="lvl">ALL LEVELS</span></button>
+      </div>
+      <div class="card" id="verticalDetail" style="border-color:var(--leaf);background:var(--panel2);min-height:240px;">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MULTI-BENEFIT STACKING TABLE -->
+  <div class="block dense-only">
+    <div class="eyebrow">Time-Saving Optimization</div>
+    <h2>Multi-Benefit Stacking: One Action, Five Solutions</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Integrated Ecological Action</th><th>Healing / Nourishing</th><th>Material / Economic</th><th>Disaster / Climate Shield</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Bamboo-Vetiver Contour Planting</strong></td><td>Mental grounding &amp; clean shade</td><td>Organic silica, fiber, structural poles</td><td>Stops landslides, slows flood runoff</td></tr>
+          <tr><td><strong>Rooftop Vertical Trellis + Greywater</strong></td><td>Fresh daily greens &amp; cooling</td><td>Saves 80% ground space &amp; water</td><td>Cuts urban heatwave load by 4–6°C</td></tr>
+          <tr><td><strong>Community Compost + Basalt Dust</strong></td><td>Mineral-rich food prevents illness</td><td>Zero-cost organic fertilizer</td><td>Sponge soil absorbs cloudbursts</td></tr>
+          <tr><td><strong>Coppiced Agroforestry Shelterbelt</strong></td><td>Medicinal leaves &amp; fruit</td><td>Renewable organic wood &amp; craft</td><td>Breaks cyclone winds &amp; drought</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="next-bar">
+    <button class="btn sec" onclick="switchTab('anatomy')">← Living Anatomy</button>
+    <button class="btn" onclick="switchTab('disaster')">Next Layer: Disaster Shield →</button>
+  </div>
+</section>
+
+<!-- =========================================================
+     TAB 6: DISASTER SHIELD
+     ========================================================= -->
+<section class="tab-panel" id="tab-disaster">
+  <div class="gentle-summary">
+    <strong>1-Minute Summary · Disaster Shield</strong>
+    Nature’s shocks are survivable when we prepare before they strike: sponge soil for floods, flexible bamboo/timber for quakes, buddy lists so elders and disabled neighbours are helped first.
+  </div>
+
+  <div class="eyebrow">All-Hazards Resilience · Protecting Life First</div>
+  <h2>Natural Disaster Planning &amp; Community Shield</h2>
+  <p class="sub">Select any hazard below to view its ecological defense, community preparation, and rapid recovery plan.</p>
+
+  <div class="subnav" id="hazardTabs">
+    <button class="pill-btn active" data-hz="flood">Floods &amp; Cloudbursts</button>
+    <button class="pill-btn" data-hz="quake">Earthquakes</button>
+    <button class="pill-btn" data-hz="drought">Droughts &amp; Heatwaves</button>
+    <button class="pill-btn" data-hz="cyclone">Cyclones &amp; High Winds</button>
+    <button class="pill-btn" data-hz="fire">Wildfires &amp; Landslides</button>
+    <button class="pill-btn" data-hz="cascade">Pandemics &amp; Crop Shocks</button>
+  </div>
+
+  <div class="card" id="hazardDetail" style="border-color:var(--water);background:var(--panel2);">
+    <!-- Populated by JS -->
+  </div>
+
+  <div class="block">
+    <div class="eyebrow">Universal 3-Phase Protocol</div>
+    <h2>Before, During, and After Any Shock</h2>
+    <div class="grid g3">
+      <div class="card">
+        <span class="tag gold">Phase 1 · Before (FMEA)</span>
+        <h4>Map risks &amp; build buffers</h4>
+        <p>Run neighbourhood FMEA on drains, roofs, and power. Maintain a 90-day local grain/seed/water buffer and a printed buddy list of every elder, child, and disabled resident.</p>
+      </div>
+      <div class="card">
+        <span class="tag rose">Phase 2 · During (Calm Sync)</span>
+        <h4>Protect the vulnerable first</h4>
+        <p>Offline local radio/mesh alerts, zero panic, and immediate Sahyogi buddy check-ins so the weak, elderly, or unwell are moved to safety first.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Phase 3 · After (First-Work Healing)</span>
+        <h4>Heal, clean water, rebuild better</h4>
+        <p>Trauma-informed first aid, safe drinking water, sanitation, and regenerative rebuilding using ductile organic materials so the next shock hurts less.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="next-bar">
+    <button class="btn sec" onclick="switchTab('vertical')">← Grown Earth &amp; Vertical</button>
+    <button class="btn" onclick="switchTab('virtues')">Next Layer: Virtues &amp; Quality →</button>
+  </div>
+</section>
+
+<!-- =========================================================
+     TAB 7: VIRTUES & QUALITY
+     ========================================================= -->
+<section class="tab-panel" id="tab-virtues">
+  <div class="gentle-summary">
+    <strong>1-Minute Summary · Virtues &amp; Quality</strong>
+    Virtue comes first, work second, planetary harmony third. We heal inner fear, hate, and greed through daily practice, and keep quality high using 3 simple checkpoints (Before, During, After) without needing a boss.
+  </div>
+
+  <div class="eyebrow">Work 101 · Chapters 3–6 · Inner &amp; Outer Craft</div>
+  <h2>Virtue First, Work Second, Chain Third</h2>
+  <div class="flow">
+    <span class="node hl">1. Virtue: how we work</span>
+    <span class="arr">→</span>
+    <span class="node">2. Work: the way</span>
+    <span class="arr">→</span>
+    <span class="node">3. Growth of people</span>
+    <span class="arr">→</span>
+    <span class="node hl2">4. Healthy ecosystem</span>
+    <span class="arr">→</span>
+    <span class="node hl2">5. Chain effect across Earth</span>
+  </div>
+
+  <!-- SHADOW TO VIRTUE HEALING MATRIX -->
+  <div class="block">
+    <div class="eyebrow">Inner Work = Outer Work</div>
+    <h2>Shadow-to-Virtue Healing Matrix</h2>
+    <p class="sub">Healing fear, hate, greed, confusion, exploitation, and abuse is our First Work. Each inner shadow has a practical antidote virtue:</p>
+    <div class="grid g4">
+      <div class="card"><span class="tag rose">Fear → Courage</span><p><strong>Practice:</strong> Name one small fear honestly; take one safe step with a companion.</p></div>
+      <div class="card"><span class="tag rose">Hate → Compassion</span><p><strong>Practice:</strong> Listen to someone whose work differs from yours before judging.</p></div>
+      <div class="card"><span class="tag rose">Greed → Generosity</span><p><strong>Practice:</strong> Share surplus food, tools, or knowledge every week.</p></div>
+      <div class="card"><span class="tag rose">Confusion → Clarity</span><p><strong>Practice:</strong> Write a 3-step checklist before starting any task.</p></div>
+      <div class="card"><span class="tag rose">Exploitation → Fairness</span><p><strong>Practice:</strong> Ensure every contributor is credited and paid/nourished fairly.</p></div>
+      <div class="card"><span class="tag rose">Abuse → Dignity &amp; Protection</span><p><strong>Practice:</strong> Enforce consent and zero-harm boundaries immediately (Jidoka).</p></div>
+      <div class="card"><span class="tag rose">Pride → Humility</span><p><strong>Practice:</strong> Do bread labour (cleaning/repair) alongside everyone else.</p></div>
+      <div class="card"><span class="tag rose">Apathy → Care &amp; Vigilance</span><p><strong>Practice:</strong> Fix one small broken thing in your street or home today.</p></div>
+    </div>
+  </div>
+
+  <!-- SKILL LOOP & QUALITY WITHOUT A BOSS -->
+  <div class="block">
+    <div class="eyebrow">Work 101 · Chapters 4 &amp; 5</div>
+    <h2>The Skill Loop &amp; Quality Without a Single Boss</h2>
+    <div class="flow">
+      <span class="node">Learn</span><span class="arr">→</span>
+      <span class="node">Practise</span><span class="arr">→</span>
+      <span class="node">Teach</span><span class="arr">→</span>
+      <span class="node">Measure</span><span class="arr">→</span>
+      <span class="node hl2">Repeat (+ 1 Weekly Virtue)</span>
+    </div>
+    <p class="sub">Quality needs <strong>three checkpoints</strong> — Before (safe &amp; clear plan?), During (done right?), After (did it help the next person?) — plus five timeless methods:</p>
+    <div class="grid g3">
+      <div class="card"><span class="tag teal">Poka-Yoke</span><h4>Mistake-proofing</h4><p>Design errors out with guards, colour codes, or parts that fit only one way (Shigeo Shingo).</p></div>
+      <div class="card"><span class="tag teal">FMEA</span><h4>Failure-Mode Analysis</h4><p>Score Severity × Occurrence × Detection before starting; fix the highest risk first.</p></div>
+      <div class="card"><span class="tag teal">Jidoka · Kaizen · Hansei</span><h4>Stop, Improve, Reflect</h4><p><strong>Jidoka:</strong> stop when wrong. <strong>Kaizen:</strong> one small daily improvement. <strong>Hansei:</strong> honest reflection.</p></div>
+    </div>
+  </div>
+
+  <!-- ZERO-HAZARD & ANTI-ABUSE WORKPLACE SHIELD -->
+  <div class="block">
+    <div class="eyebrow">Safety, Dignity &amp; Defect Prevention</div>
+    <h2>Zero-Hazard &amp; Anti-Abuse Workplace Shield</h2>
+    <p class="sub">Work done without safety or under domination is not Vishwakarma work. Every workplace — formal, informal, home, or field — enforces physical protection, psychological dignity, and three universal checkpoints.</p>
+
+    <div class="callout rose">
+      <strong>Physical &amp; Psychological Safety First:</strong> Mandatory hazard checks and protective equipment before work begins; <strong>zero tolerance</strong> for workplace abuse, bullying, humiliation, exploitation, domination, or coercive control.
+    </div>
+
+    <div class="grid g3" style="margin-top:14px;">
+      <div class="card" style="border-top:3px solid var(--gold);">
+        <span class="tag gold">Checkpoint 1 · Before Start</span>
+        <h4>Hazard, Gear &amp; Consent Scan</h4>
+        <p>Run a 2-minute hazard scan, verify protective gear, review the top FMEA risk, and confirm clear consent and a dignity agreement (zero coercion).</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--rose);">
+        <span class="tag rose">Checkpoint 2 · During Work</span>
+        <h4>Live Defect Check &amp; Protected Jidoka</h4>
+        <p>Check quality while working. <strong>Any person</strong> — even the newest, weakest, or most tired — has the protected right to stop work immediately if a hazard, defect, or abuse occurs, with zero punishment.</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--leaf);">
+        <span class="tag">Checkpoint 3 · After Finish</span>
+        <h4>Handover, Care, Hansei &amp; Kaizen</h4>
+        <p>Zero hidden defects passed downstream; verify genuine care for the next person; close with <strong>Hansei</strong> (blameless reflection) and <strong>Kaizen</strong> (one small daily improvement).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE MINI FMEA CALCULATOR -->
+  <div class="block">
+    <div class="eyebrow">Interactive Tool · Proactive Safety</div>
+    <h3>Mini FMEA Risk Calculator &amp; Poka-Yoke Builder</h3>
+    <div class="fmea-box">
+      <div style="margin-bottom:14px;">
+        <div class="filter-label" style="margin-bottom:6px;display:block;">Real-World Presets (Tap to Load):</div>
+        <div class="subnav" id="fmeaPresets" style="margin:0;">
+          <button type="button" class="pill-btn" data-preset="hazard">Hazardous Work Without Gear</button>
+          <button type="button" class="pill-btn" data-preset="abuse">Workplace Abuse &amp; Domination</button>
+          <button type="button" class="pill-btn" data-preset="burnout">Burnout &amp; Stress Overload</button>
+          <button type="button" class="pill-btn" data-preset="defect">Unchecked Defect Downstream</button>
+        </div>
+      </div>
+      <div class="slider-row">
+        <div class="slider-head"><span>Severity (How serious if it fails?)</span><b id="valS">6</b></div>
+        <input type="range" id="fmeaS" min="1" max="10" value="6">
+      </div>
+      <div class="slider-row">
+        <div class="slider-head"><span>Occurrence (How often could it happen?)</span><b id="valO">5</b></div>
+        <input type="range" id="fmeaO" min="1" max="10" value="5">
+      </div>
+      <div class="slider-row">
+        <div class="slider-head"><span>Detection Difficulty (1 = easy to catch, 10 = hidden)</span><b id="valD">4</b></div>
+        <input type="range" id="fmeaD" min="1" max="10" value="4">
+      </div>
+      <div class="rpn-badge" id="rpnDisplay">RPN: 120 · Moderate Risk — Add a checkpoint</div>
+      <div id="fmeaCountermeasure" class="callout" style="display:none;margin:0 0 12px;font-size:13.8px;"></div>
+      <input type="text" class="form-input" id="pokaInput" placeholder="Write one Poka-Yoke step to prevent this failure (e.g., colour-code valve, 2-person check)…">
+    </div>
+  </div>
+
+  <!-- COLLECTIVE IKIGAI -->
+  <div class="block">
+    <div class="eyebrow">Work 101 · Chapter 6</div>
+    <h2>Collective Ikigai: From Personal Purpose to Sum+Yog</h2>
+    <div class="grid g4">
+      <div class="card"><span class="tag gold">What you love</span><p>The work that keeps your spirit alive.</p></div>
+      <div class="card"><span class="tag gold">What you are good at</span><p>The skill you have grown patiently.</p></div>
+      <div class="card"><span class="tag gold">What the world needs</span><p>The healing or craft needed in your place now.</p></div>
+      <div class="card"><span class="tag gold">What sustains you</span><p>Fair livelihood that keeps the rest possible.</p></div>
+    </div>
+    <p class="sub" style="margin-top:10px;">Wake early, step out, and meet people whose work differs from yours. When many individual Ikigais connect, personal purpose becomes a collective Sum+Yog model.</p>
+
+    <div class="card" style="margin-top:16px;border-color:var(--gold);background:var(--panel2);">
+      <span class="tag gold">Interactive Check · Living Ikigai &amp; Nourishment</span>
+      <h3 style="margin-bottom:6px;">Tap the pillars currently present in your work:</h3>
+      <p style="margin-bottom:12px;">See how full alignment makes work attractive and naturally contagious — and what gentle correction helps if a pillar is missing.</p>
+      <div class="subnav" id="ikigaiToggles" style="margin:0 0 14px;">
+        <button type="button" class="pill-btn active" data-iki="love">✓ Exciting &amp; Loved</button>
+        <button type="button" class="pill-btn active" data-iki="skill">✓ Growing Skill</button>
+        <button type="button" class="pill-btn active" data-iki="need">✓ Heals &amp; Uplifts Community</button>
+        <button type="button" class="pill-btn active" data-iki="sustain">✓ Safely Sustains Life</button>
+      </div>
+      <div id="ikigaiFeedback" style="font-size:14px;color:var(--ink);"></div>
+    </div>
+  </div>
+
+  <div class="next-bar">
+    <button class="btn sec" onclick="switchTab('disaster')">← Disaster Shield</button>
+    <button class="btn" onclick="switchTab('canopy')">Next Layer: Canopy Atlas (49 Roles) →</button>
+  </div>
+</section>
+
+<!-- =========================================================
+     TAB 8: CANOPY ATLAS (49 ROLES + MODAL + ADD ROLE)
+     ========================================================= -->
+<section class="tab-panel" id="tab-canopy">
+  <div class="gentle-summary">
+    <strong>1-Minute Summary · Canopy Atlas</strong>
+    Search 49 living roles across formal, informal, local, and emerging work. Tap any card to see its virtue, skill, safety check, and a gentle 5-minute way to start.
+  </div>
+
+  <div class="eyebrow">Work 101 · Chapters 8–9 &amp; Layer 5 · Canopy</div>
+  <h2>The Searchable Role Atlas (49 Living Roles)</h2>
+  <p class="sub">Includes all 39 original roles plus 10 integrated Vishwakarma ecosystem roles. Tap any card to open its full Seed Detail, or plant a new role below.</p>
+
+  <div class="controls">
+    <input id="roleSearch" class="search-input" type="search" placeholder="Search role, virtue, skill, band (e.g., plumber, patience, bamboo, trauma, informal)…" autocomplete="off">
+
+    <div class="filter-row" id="sacredFilters">
+      <span class="filter-label">Sacred Work:</span>
+      <button class="pill-btn active" data-work="All">All</button>
+      <button class="pill-btn" data-work="Healing">Healing</button>
+      <button class="pill-btn" data-work="Nourishing">Nourishing</button>
+      <button class="pill-btn" data-work="Ecosystem">Ecosystem</button>
+      <button class="pill-btn" data-work="Craft & Sync">Craft &amp; Sync</button>
+    </div>
+
+    <div class="filter-row" id="bandFilters">
+      <span class="filter-label">Band:</span>
+      <button class="pill-btn active" data-band="All">All</button>
+      <button class="pill-btn" data-band="Formal">Formal</button>
+      <button class="pill-btn" data-band="Informal">Informal</button>
+      <button class="pill-btn" data-band="Local">Local</button>
+      <button class="pill-btn" data-band="Emerging">Emerging</button>
+    </div>
+
+    <div class="filter-row" id="groupFilters">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <div style="font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:10px;" id="roleCount"></div>
+  <div class="roles-grid" id="rolesGrid"></div>
+  <div id="rolesEmpty" style="display:none;padding:24px;text-align:center;color:var(--dim);font-style:italic;">No roles match those filters. Try clearing your search or selecting "All".</div>
+
+  <!-- PLANT A NEW ROLE FORM -->
+  <div class="block">
+    <div class="eyebrow">Work 101 · Chapter 9 · Open Commons</div>
+    <h2>Plant a New Role</h2>
+    <p class="sub">No one owns this catalogue. Add a missing role live to the atlas — with one proactive FMEA failure check.</p>
+    <form id="addRoleForm" class="card">
+      <div class="grid g2">
+        <div>
+          <label style="font-size:12.5px;color:var(--muted);">Role Name *</label>
+          <input class="form-input" id="fName" required placeholder="e.g., Mangrove Nursery Keeper">
+        </div>
+        <div>
+          <label style="font-size:12.5px;color:var(--muted);">Group *</label>
+          <select class="form-select" id="fGroup">
+            <option>Ecology and repair</option>
+            <option>Farming and food</option>
+            <option>Care and health</option>
+            <option>Trades</option>
+            <option>Clean and sanitation</option>
+            <option>Teaching and learning</option>
+            <option>Movement and transport</option>
+            <option>Governance and peace</option>
+            <option>Tech and data</option>
+            <option>Quality and process</option>
+            <option>Arts and culture</option>
+            <option>Emerging</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12.5px;color:var(--muted);">Band *</label>
+          <select class="form-select" id="fBand">
+            <option>Local</option>
+            <option>Informal</option>
+            <option>Formal</option>
+            <option>Emerging</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12.5px;color:var(--muted);">Sacred Work *</label>
+          <select class="form-select" id="fWork">
+            <option>Ecosystem</option>
+            <option>Healing</option>
+            <option>Nourishing</option>
+            <option>Craft &amp; Sync</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12.5px;color:var(--muted);">Primary Virtue *</label>
+          <input class="form-input" id="fVirtue" required placeholder="e.g., Patience">
+        </div>
+        <div>
+          <label style="font-size:12.5px;color:var(--muted);">Core Skill *</label>
+          <input class="form-input" id="fSkill" required placeholder="e.g., Sapling care, tidal timing">
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label style="font-size:12.5px;color:var(--muted);">What It Does *</label>
+        <input class="form-input" id="fDesc" required placeholder="Short, plain description of the work">
+      </div>
+      <div style="margin-top:10px;">
+        <label style="font-size:12.5px;color:var(--muted);">Proactive Failure Check (FMEA) *</label>
+        <input class="form-input" id="fCheck" required placeholder="Where could this fail, and how do we catch it early?">
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+        <button type="submit" class="btn">Plant Role into Atlas</button>
+        <button type="button" class="btn sec" id="copyJsonBtn">Copy Atlas JSON</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="next-bar">
+    <button class="btn sec" onclick="switchTab('virtues')">← Virtues &amp; Quality</button>
+    <button class="btn" onclick="switchTab('master')">Next Layer: Master Plan &amp; Sources →</button>
+  </div>
+</section>
+
+<!-- =========================================================
+     TAB 9: MASTER PLAN & SOURCES
+     ========================================================= -->
+<section class="tab-panel" id="tab-master">
+  <div class="gentle-summary">
+    <strong>1-Minute Summary · Master Plan &amp; Sources</strong>
+    We grow this atlas in 11 honest phases — starting from local soil and healing, not mass scraping. Anyone can fork it, check the original sources, and help solve the open questions.
+  </div>
+
+  <div class="eyebrow">Task-Oriented Planting Order · Phases 0–10</div>
+  <h2>The 11-Phase Planting Order</h2>
+  <p class="sub">Built at the speed of the root, not the speed of the scrape.</p>
+
+  <div class="timeline">
+    <div class="tl"><h4>Phase 0 — Name the Blunder &amp; Liberation Goal</h4><p>Publish the organic correction and place Moksha + Healing-First at the front.</p><span class="ind">Indicator: Confession and Three Sacred Works visible on page 1.</span></div>
+    <div class="tl"><h4>Phase 1 — Soil &amp; Gentle Inclusion</h4><p>Conduct 10 consented soil surveys (village, ward, coast, hill, city, forest, desert, island, border, migration route) with Gentle Mode accessibility.</p><span class="ind">Indicator: 10 soil records with consent and local names.</span></div>
+    <div class="tl"><h4>Phase 2 — Complete Seed</h4><p>Publish one role grown all the way through (root, stem, leaf, flower, fruit, seed, death, fallow) as the template.</p><span class="ind">Indicator: Sanitation Worker seed template live.</span></div>
+    <div class="tl"><h4>Phase 3 — Root-Mapping</h4><p>Document oral teaching chains and urgent elder knowledge before it is lost.</p><span class="ind">Indicator: Every soil sample has a root chain &amp; urgent-record list.</span></div>
+    <div class="tl"><h4>Phase 4 — Watershed &amp; Sum+Yog Pilots</h4><p>Map people, work, and need; launch Komute Sahyogi shared-movement routes.</p><span class="ind">Indicator: 3 planting sites connected by shared movement.</span></div>
+    <div class="tl"><h4>Phase 5 — Grown Earth, Vertical &amp; Disaster Pilots</h4><p>Launch bio-mineral soil beds, 7-layer vertical food forests, organic fiber/wood workshops, and all-hazards buddy shields.</p><span class="ind">Indicator: 1 community vertical &amp; disaster-resilient pilot per watershed.</span></div>
+    <div class="tl"><h4>Phase 6 — Canopy Atlas</h4><p>Expand the searchable atlas across Formal, Informal, Local, and Emerging bands.</p><span class="ind">Indicator: Every role carries band, sacred work, virtue, skill, and FMEA check.</span></div>
+    <div class="tl"><h4>Phase 7 — Seasons &amp; Fallow</h4><p>Run one full 6-season calendar including scheduled rest (fallow).</p><span class="ind">Indicator: 1 full seasonal cycle reviewed publicly.</span></div>
+    <div class="tl"><h4>Phase 8 — Pests &amp; Pollinators</h4><p>Enforce dumping/prestige countermeasures and support teachers, repairers, and migrants.</p><span class="ind">Indicator: Active countermeasures &amp; pollinator credits.</span></div>
+    <div class="tl"><h4>Phase 9 — Harvest &amp; Succession</h4><p>Record fair-sharing answers (“who eats?”) and assign successors for every urgent record.</p><span class="ind">Indicator: 100% of seed entries have harvest &amp; succession owners.</span></div>
+    <div class="tl"><h4>Phase 10 — Yug Seed Bank</h4><p>Preserve roles the market abandons but the coming age needs.</p><span class="ind">Indicator: Seed bank of at least 10 endangered ecological &amp; care roles.</span></div>
+  </div>
+
+  <div class="block">
+    <h3>The Honest 2 MB Note</h3>
+    <div class="callout gold">
+      A 2 MB index holds ~50,000–100,000 minimal rows (20–40 bytes each). Million-role scale requires a sharded or streamed index, not a single file. In the planting plan, this is the natural difference between a <strong>seed index</strong> (which syncs fast offline) and a <strong>forest</strong> (grown on demand).
+    </div>
+
+    <h3 style="margin-top:22px;">Sources — Check the Originals</h3>
+    <ul style="color:var(--muted);font-size:13.8px;padding-left:18px;line-height:1.8;">
+      <li><strong>ILO, ISCO-08:</strong> International Standard Classification of Occupations (ten major groups — the trellis, not the plant).</li>
+      <li><strong>Bhagavad Gita:</strong> Chapter 2, verses 47 and 50.</li>
+      <li><strong>Mahatma Gandhi:</strong> Writings on “bread labour” and dignity of sanitation.</li>
+      <li><strong>Shigeo Shingo:</strong> Poka-yoke and the Toyota Production System.</li>
+      <li><strong>FMEA:</strong> Failure Mode and Effects Analysis (engineering &amp; healthcare reliability).</li>
+      <li><strong>Ikigai:</strong> Japanese concept of reason for being.</li>
+      <li><strong>PM GatiShakti</strong> (data as of Oct 2026) &amp; <strong>PM Vishwakarma</strong> (data as of Mar 2026).</li>
+      <li><strong>Japan MLIT:</strong> Appropriate budget price, appropriate construction period, dumping countermeasures.</li>
+      <li><strong>China 15th Five-Year Plan (2026–30):</strong> Task-oriented document &amp; power-project cost-overrun survey (18%).</li>
+      <li><strong>Manasara &amp; Vishvakarma Prakasha:</strong> Ancient Indian town-planning treatises (layout precedes construction).</li>
+    </ul>
+
+    <div class="callout rose" style="margin-top:20px;">
+      <strong>Still Open — Honest Questions:</strong>
+      <ul style="margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px;">
+        <li><strong>Speed of the root:</strong> A true root survey takes a season per village; this is a feature, not a bug.</li>
+        <li><strong>Consent at scale:</strong> Enforcing “the record belongs to the people who said it first” across a million entries remains an open governance design question.</li>
+        <li><strong>Contested virtues:</strong> Virtue assignments are naturally debated; we publish disagreements openly.</li>
+        <li><strong>Emerging role gap test:</strong> Ask “what must be true for this role to exist?” rather than inventing buzzword titles.</li>
+        <li><strong>Institutional integration:</strong> GatiShakti / PM Vishwakarma links require MoU-level partnerships, never scraping.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="next-bar">
+    <button class="btn sec" onclick="switchTab('canopy')">← Canopy Atlas</button>
+    <button class="btn" onclick="switchTab('vision')">Return to Vision &amp; Liberation ↑</button>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== SEED DETAIL MODAL ===================== -->
+<div class="modal-backdrop" id="roleModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow" id="mMeta" style="margin-bottom:4px;"></div>
+        <h2 id="mTitle" style="margin:0;"></h2>
+      </div>
+      <button class="close-btn" id="closeModal" aria-label="Close modal">×</button>
+    </div>
+    <p id="mDesc" style="color:var(--ink);font-size:15px;margin:0 0 14px;"></p>
+    <div class="seed-box" id="mDetails"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <div class="wrap frow">
+    <div>Vishwakarma Earth · The Planting Planet &amp; Work 101 · v1.0 (Sum+Yog Living Atlas)</div>
+    <div>No one owns this catalogue. Anyone can fork, heal, and plant it.</div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   1. NAVIGATION, TOAST & GENTLE MODE
+   ========================================================= */
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('#mainTabs button').forEach(b => {
+    const active = b.dataset.tab === tabId;
+    b.classList.toggle('active', active);
+    if (active) {
+      b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  });
+  document.querySelectorAll('main .tab-panel').forEach(p => {
+    p.classList.toggle('active', p.id === `tab-${tabId}`);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('#mainTabs button').forEach(b => {
+  b.addEventListener('click', () => switchTab(b.dataset.tab));
+});
+
+const gentleToggle = document.getElementById('gentleToggle');
+if (gentleToggle) {
+  gentleToggle.addEventListener('click', () => {
+    const isOn = document.body.classList.toggle('gentle-mode');
+    gentleToggle.setAttribute('aria-pressed', String(isOn));
+    showToast(isOn ? 'Gentle Mode on — 1-minute calm summaries active' : 'Full Atlas View restored');
+  });
+}
+
+/* =========================================================
+   2. TAB 2: GENTLE START COMPASS
+   ========================================================= */
+const GENTLE_STATES = {
+  exhausted: {
+    tag: 'First Work · Rest & Healing',
+    title: 'When you are exhausted or unwell, resting IS your work.',
+    steps: [
+      'Drink a glass of clean water and take 5 slow breaths — no guilt, no rushing.',
+      'Ask one trusted companion or neighbour for a small hand today (receiving care lets others practise generosity).',
+      'Skip dense planning; turn on Gentle Mode above and choose only one 2-minute comfort task.'
+    ]
+  },
+  confused: {
+    tag: 'Clarity Without Shame',
+    title: 'Confusion means the system was made too complicated — not that you failed.',
+    steps: [
+      'Ignore the big picture for today; pick just one familiar everyday task (making tea, watering a plant, wiping a table).',
+      'Ask a calm Sahyogi buddy to show you one step with their hands instead of reading long instructions.',
+      'Write down just 3 tiny words for what comes next — Clarity grows one small step at a time.'
+    ]
+  },
+  low: {
+    tag: 'Gentle Spark · Micro-Steps',
+    title: 'Low energy is often dry soil, not laziness.',
+    steps: [
+      'Step outside into natural light or fresh air for 5 minutes and notice one living tree, bird, or cloud.',
+      'Do one tiny 5-minute action that helps someone else (sort one bag of compost, fix one loose hinge, greet an elder).',
+      'Stop while it still feels light — leave energy in the tank so tomorrow feels welcoming.'
+    ]
+  },
+  ready: {
+    tag: 'Pollinator & Sahyogi Mode',
+    title: 'You have spare strength — become a calm anchor for someone else.',
+    steps: [
+      'Check on a tired, elderly, or struggling neighbour and offer to share a ride, meal, or skill without lecturing.',
+      'Pick one role in the Canopy Atlas, run a quick FMEA safety check, and teach a beginner with patience.',
+      'Remember to schedule your own fallow rest so your care stays joyful and sustainable.'
+    ]
+  }
+};
+
+function renderGentleState(key) {
+  const s = GENTLE_STATES[key];
+  const out = document.getElementById('stateOutput');
+  if (!s || !out) return;
+  out.innerHTML = `
+    <span class="tag">${s.tag}</span>
+    <h3 style="margin-bottom:10px;">${s.title}</h3>
+    <ol style="margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.7;">
+      ${s.steps.map(step => `<li style="margin-bottom:6px;">${step}</li>`).join('')}
+    </ol>
+  `;
+}
+
+document.querySelectorAll('#stateButtons button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#stateButtons button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    renderGentleState(b.dataset.state);
+  });
+});
+renderGentleState('exhausted');
+
+/* =========================================================
+   3. TAB 4: LIVING ANATOMY SUB-TABS
+   ========================================================= */
+document.querySelectorAll('#anatomyTabs button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#anatomyTabs button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('#tab-anatomy .sub-panel').forEach(p => p.classList.toggle('active', p.id === b.dataset.sub));
+  });
+});
+
+/* =========================================================
+   4. TAB 5: 7-LAYER VERTICAL EXPLORER
+   ========================================================= */
+const VERTICAL_LAYERS = {
+  7: { name: '7. Emergent Canopy · Timber & Solar Shade', crops: 'Structural bamboo, teak, neem, moringa, coppiced oak/ash', space: 'Creates cool microclimate below; cuts cooling energy by 30–50%.', mineral: 'Deep taproots mine subsoil minerals and drop mineral-rich leaf mulch.', benefit: 'Organic wood, cyclone windbreak, carbon sink, and bird habitat.' },
+  6: { name: '6. Fruit & Nut Sub-Canopy', crops: 'Mango, jackfruit, guava, avocado, walnut, banana', space: 'Thrives in dappled light beneath tall timber without extra land.', mineral: 'Concentrates potassium, magnesium, and trace elements into dense food.', benefit: 'Multi-decade community nourishment and shaded gathering spaces.' },
+  5: { name: '5. Medicinal Shrubs & Pollinators', crops: 'Tulsi, ashwagandha, berry bushes, hibiscus, native flowering shrubs', space: 'Fills mid-level vertical gaps between tree trunks.', mineral: 'Produces phytonutrients and herbal medicine for First-Work healing.', benefit: 'Feeds bees, butterflies, and natural pest-control birds.' },
+  4: { name: '4. Organic Fiber & Herb Layer', crops: 'Hemp, flax, nettle, lemongrass, vetiver, culinary herbs', space: 'Dense vertical stems yield cloth, rope, and oil in narrow strips.', mineral: 'Vetiver and hemp accumulate bio-silica and remediate tired soils.', benefit: 'Replaces synthetic fibers and stabilizes slopes against erosion.' },
+  3: { name: '3. Nitrogen-Fixing Ground Cover', crops: 'Clover, cowpea, sweet potato vine, peanut, native creepers', space: 'Living carpet eliminates bare soil and cuts weeding time.', mineral: 'Fixes atmospheric nitrogen biologically — zero synthetic fertilizer needed.', benefit: 'Locks moisture into soil during droughts and heatwaves.' },
+  2: { name: '2. Rhizosphere · Roots & Grown Minerals', crops: 'Turmeric, ginger, cassava, radish + basalt dust & mycorrhizal fungi', space: 'Uses underground depth as a second farm beneath the surface.', mineral: 'Fungal networks convert rock dust into bioavailable living minerals.', benefit: 'Breaks compacted earth into a flood-absorbing sponge.' },
+  1: { name: '1. Vertical Climbers, Living Walls & Gravity Water', crops: 'Beans, gourds, passionfruit, pepper vines on trellises & rooftops', space: 'Turns walls, fences, and roofs into productive farms (saves 70%+ space).', mineral: 'Gravity-fed rainwater & greywater loops nourish roots with zero pumps.', benefit: 'Cools buildings naturally and brings food within 10 steps of the kitchen.' }
+};
+
+function renderVertical(lvl) {
+  const v = VERTICAL_LAYERS[lvl];
+  document.getElementById('verticalDetail').innerHTML = `
+    <span class="tag">Vertical Layer ${lvl} of 7</span>
+    <h3 style="margin-bottom:10px;">${v.name}</h3>
+    <p><strong>Crops &amp; Materials:</strong> ${v.crops}</p>
+    <p><strong>Space Saved:</strong> ${v.space}</p>
+    <p><strong>Grown Mineral Role:</strong> ${v.mineral}</p>
+    <p><strong>Ecological Benefit:</strong> ${v.benefit}</p>
+  `;
+}
+document.querySelectorAll('#verticalStack button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#verticalStack button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    renderVertical(b.dataset.v);
+  });
+});
+renderVertical('7');
+
+/* =========================================================
+   5. TAB 6: DISASTER SHIELD SELECTOR
+   ========================================================= */
+const HAZARDS = {
+  flood: {
+    title: 'Floods & Cloudbursts',
+    eco: 'Sponge-city permeable earth, contour swales, wetland restoration, and bamboo-vetiver riverbanks that absorb runoff.',
+    prep: 'Elevated community grain, seed, and medicine vaults; mapped drainage bottlenecks cleared before monsoon.',
+    action: 'Move elders, children, and disabled neighbours to high ground first; shut off low-lying electrical mains.'
+  },
+  quake: {
+    title: 'Earthquakes',
+    eco: 'Ductile organic construction: structural bamboo, engineered timber, and confined masonry with flexible joints that bend without collapsing.',
+    prep: 'Unobstructed open assembly parks every 500m; automatic gas/power shutoffs; secured heavy furniture.',
+    action: 'Drop, cover, hold; gather at open assembly zones; inspect water pipes and structures before re-entry.'
+  },
+  drought: {
+    title: 'Droughts & Heatwaves',
+    eco: 'Rainwater recharge wells, check-dams, deep organic mulch, shaded 7-layer canopies, and passive earth-cooled walls.',
+    prep: 'Community cooling shelters, oral rehydration stations, and daily buddy check-in chains for elders and outdoor workers.',
+    action: 'Shift physical work to dawn/dusk; prioritize drinking water and shaded rest without stigma.'
+  },
+  cyclone: {
+    title: 'Cyclones & High Winds',
+    eco: 'Multi-row coastal mangrove and casuarina windbreaks that absorb storm surge and wind energy.',
+    prep: 'Aerodynamic hip roofs with tied-down trusses; decentralized solar microgrid backups for clinics and water pumps.',
+    action: 'Early evacuation along mapped Komute routes; shelter in reinforced community hubs.'
+  },
+  fire: {
+    title: 'Wildfires & Landslides',
+    eco: 'Native fire-resistant greenbelts, cleared firebreaks, and deep-rooted vetiver/native trees binding steep slopes.',
+    prep: 'Gravity-fed hilltop water tanks, community fire-watch teams, and zero-build zones on unstable slopes.',
+    action: 'Clear evacuation corridors early; protect lungs with wet cloths/masks; stabilize burned slopes immediately after.'
+  },
+  cascade: {
+    title: 'Pandemics, Crop Failures & Cascading Shocks',
+    eco: 'Polyculture food forests and heirloom seed banks so no single pest or climate shock wipes out food supply.',
+    prep: 'Local 90-day food/water buffers, trained community health workers, and offline local radio/mesh communication.',
+    action: 'Transparent health guidance, compassionate quarantine support (food delivery to the sick), and calm mutual aid.'
+  }
+};
+
+function renderHazard(key) {
+  const h = HAZARDS[key];
+  document.getElementById('hazardDetail').innerHTML = `
+    <span class="tag water">All-Hazards Shield</span>
+    <h3 style="margin-bottom:10px;">${h.title}</h3>
+    <p><strong>Ecological Defense:</strong> ${h.eco}</p>
+    <p><strong>Community Preparation:</strong> ${h.prep}</p>
+    <p><strong>Immediate Human Protection:</strong> ${h.action}</p>
+  `;
+}
+document.querySelectorAll('#hazardTabs button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#hazardTabs button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    renderHazard(b.dataset.hz);
+  });
+});
+renderHazard('flood');
+
+/* =========================================================
+   6. TAB 7: INTERACTIVE FMEA CALCULATOR & LIVING IKIGAI
+   ========================================================= */
+const FMEA_PRESETS = {
+  hazard: {
+    s: 9, o: 7, d: 6,
+    poka: 'Lock tool storage until PPE & gas/hazard checklist is signed by 2 companions.',
+    counter: '<strong>Poka-Yoke &amp; Checkpoint:</strong> Mandatory Before-Start gear check + buddy sign-off. No tool or site opens until protective equipment is worn.'
+  },
+  abuse: {
+    s: 10, o: 6, d: 8,
+    poka: 'Protected Jidoka stop-cord + anonymous peer mediator + zero-retaliation dignity charter.',
+    counter: '<strong>Poka-Yoke &amp; Checkpoint:</strong> Replace single-boss control with peer checkpoints, open Communication, and an immediate Jidoka right to halt abusive work.'
+  },
+  burnout: {
+    s: 8, o: 8, d: 6,
+    poka: 'Enforce scheduled fallow rest windows, shared shift rotation, and 5-minute gentle check-ins.',
+    counter: '<strong>Poka-Yoke &amp; Checkpoint:</strong> Cap daily hours, rotate heavy physical/mental loads via Sahyogi buddies, and treat rest as a required safety checkpoint.'
+  },
+  defect: {
+    s: 8, o: 6, d: 7,
+    poka: 'Colour-coded fit-only-one-way parts + mandatory After-Finish handover check with next person.',
+    counter: '<strong>Poka-Yoke &amp; Checkpoint:</strong> Add an After-Finish defect check and blameless Hansei reflection so errors are caught honestly instead of hidden out of fear.'
+  }
+};
+
+function updateFMEA() {
+  const s = +document.getElementById('fmeaS').value;
+  const o = +document.getElementById('fmeaO').value;
+  const d = +document.getElementById('fmeaD').value;
+  document.getElementById('valS').textContent = s;
+  document.getElementById('valO').textContent = o;
+  document.getElementById('valD').textContent = d;
+  const rpn = s * o * d;
+  const el = document.getElementById('rpnDisplay');
+  if (rpn >= 200) {
+    el.style.borderColor = 'var(--rose)';
+    el.style.color = 'var(--rose)';
+    el.textContent = `RPN: ${rpn} · HIGH RISK — Stop (Jidoka) & redesign with Poka-Yoke now`;
+  } else if (rpn >= 80) {
+    el.style.borderColor = 'var(--gold)';
+    el.style.color = 'var(--gold2)';
+    el.textContent = `RPN: ${rpn} · MODERATE RISK — Add a Before/During checkpoint`;
+  } else {
+    el.style.borderColor = 'var(--leaf)';
+    el.style.color = 'var(--leaf2)';
+    el.textContent = `RPN: ${rpn} · LOW RISK — Monitor with standard Kaizen review`;
+  }
+}
+
+['fmeaS', 'fmeaO', 'fmeaD'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    document.querySelectorAll('#fmeaPresets button').forEach(b => b.classList.remove('active'));
+    updateFMEA();
+  });
+});
+
+document.querySelectorAll('#fmeaPresets button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = FMEA_PRESETS[btn.dataset.preset];
+    document.querySelectorAll('#fmeaPresets button').forEach(b => b.classList.toggle('active', b === btn));
+    document.getElementById('fmeaS').value = p.s;
+    document.getElementById('fmeaO').value = p.o;
+    document.getElementById('fmeaD').value = p.d;
+    document.getElementById('pokaInput').value = p.poka;
+    const cm = document.getElementById('fmeaCountermeasure');
+    cm.innerHTML = p.counter;
+    cm.style.display = 'block';
+    updateFMEA();
+  });
+});
+updateFMEA();
+
+// Living Ikigai & Nourishment Check
+const ikigaiState = { love: true, skill: true, need: true, sustain: true };
+function renderIkigai() {
+  const { love, skill, need, sustain } = ikigaiState;
+  const count = [love, skill, need, sustain].filter(Boolean).length;
+  const el = document.getElementById('ikigaiFeedback');
+  if (count === 4) {
+    el.innerHTML = `<div class="callout" style="margin:0;"><strong>Full Living Ikigai (Sum+Yog Alignment):</strong> Your work is exciting, attractive, safe, and nourishing. Because your joy and care are visible, it naturally triggers others to contribute without ever needing coercion.</div>`;
+    return;
+  }
+  const warnings = [];
+  if (!love) warnings.push('<strong>Missing Exciting &amp; Loved → Stagnation &amp; Dryness:</strong> Add 10 minutes of curiosity, craft beauty, or a playful side-project with a companion.');
+  if (!skill) warnings.push('<strong>Missing Growing Skill → Stress &amp; Fear of Errors:</strong> Pair with a patient Sahyogi mentor and practise one micro-skill with blameless feedback.');
+  if (!need) warnings.push('<strong>Missing Heals &amp; Uplifts Community → Emptiness:</strong> Connect your daily output directly to one local person or ecological need.');
+  if (!sustain) warnings.push('<strong>Missing Safely Sustains Life → Burnout &amp; Exploitation Risk:</strong> Set firm rest boundaries, share resources through Komunity, and demand fair nourishment.');
+  el.innerHTML = `<div class="callout rose" style="margin:0;"><strong>Gentle Alignment Warning (${count}/4 Pillars Active):</strong><ul style="margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px;">${warnings.map(w => `<li style="margin-bottom:4px;">${w}</li>`).join('')}</ul></div>`;
+}
+
+document.querySelectorAll('#ikigaiToggles button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const k = btn.dataset.iki;
+    ikigaiState[k] = !ikigaiState[k];
+    btn.classList.toggle('active', ikigaiState[k]);
+    const label = btn.textContent.replace(/^[✓○]\s*/, '');
+    btn.textContent = (ikigaiState[k] ? '✓ ' : '○ ') + label;
+    renderIkigai();
+  });
+});
+renderIkigai();
+
+/* =========================================================
+   7. TAB 8: CANOPY ATLAS (49 ROLES + MODAL + ADD ROLE)
+   ========================================================= */
+const ROLES = [
+  // Original 39 roles
+  {n:'Plumber',g:'Trades',b:'Formal',w:'Nourishing',v:'Care',s:'Leak diagnosis, safety checks',d:'Keeps clean water moving in and waste moving out, safely.',c:'Check valve pressure and seal integrity before closing walls.'},
+  {n:'Electrician',g:'Trades',b:'Formal',w:'Craft & Sync',v:'Integrity',s:'Circuit testing, safety standards',d:'Makes power safe and reliable in homes, schools and factories.',c:'Lockout-tagout and voltage test before touching any conductor.'},
+  {n:'Mason',g:'Trades',b:'Informal',w:'Nourishing',v:'Patience',s:'Measuring, levelling, bonding',d:'Builds walls and shelters that stand for generations.',c:'Verify foundation plumb, mortar ratio, and seismic tie-beams.'},
+  {n:'Sanitation worker',g:'Clean and sanitation',b:'Informal',w:'Healing',v:'Dignity',s:'Hygiene protocols, protective equipment',d:'Keeps streets, drains and public toilets clean, protecting everyone’s health.',c:'Gas/ventilation check and full PPE before entering any enclosed drain.'},
+  {n:'Domestic cleaner',g:'Clean and sanitation',b:'Informal',w:'Healing',v:'Care',s:'Cleaning methods, chemical safety',d:'Keeps homes safe, clean and calm.',c:'Never mix toxic chemicals; prefer bio-enzyme non-toxic cleaners.'},
+  {n:'Waste sorter',g:'Clean and sanitation',b:'Informal',w:'Ecosystem',v:'Honesty',s:'Identifying materials, safe handling',d:'Separates recyclables and compost so materials return to use.',c:'Wear puncture-resistant gloves; separate medical/sharp hazards first.'},
+  {n:'Sewage plant operator',g:'Clean and sanitation',b:'Formal',w:'Ecosystem',v:'Responsibility',s:'Process monitoring, lab testing',d:'Runs the plants that return water to rivers safely.',c:'Continuous effluent testing so untreated water never enters rivers.'},
+  {n:'Farmer',g:'Farming and food',b:'Informal',w:'Nourishing',v:'Patience',s:'Soil reading, crop timing',d:'Grows food with soil, water and seed kept in balance.',c:'Test soil moisture and diversity before sowing to prevent monocrop failure.'},
+  {n:'Agroforestry designer',g:'Farming and food',b:'Emerging',w:'Ecosystem',v:'Wisdom',s:'Ecological mapping, species choice',d:'Designs farms that mix trees, crops and animals.',c:'Verify native species compatibility and shade-light balance.'},
+  {n:'Soil health advisor',g:'Farming and food',b:'Emerging',w:'Ecosystem',v:'Humility',s:'Soil testing, composting',d:'Helps farmers rebuild living soil.',c:'Check organic carbon and microbial life before recommending inputs.'},
+  {n:'Cook',g:'Farming and food',b:'Informal',w:'Nourishing',v:'Generosity',s:'Knife skills, food hygiene',d:'Turns raw food into nourishment and shared joy.',c:'Check ingredient freshness, clean water, and safe storage temperatures.'},
+  {n:'Nurse',g:'Care and health',b:'Formal',w:'Healing',v:'Compassion',s:'Clinical care, infection control',d:'Watches over patients day and night.',c:'Double-check dosage, patient identity, and sterile handoff.'},
+  {n:'Community health worker',g:'Care and health',b:'Local',w:'Healing',v:'Service',s:'Screening, health education',d:'Brings basic health care and information to villages.',c:'Verify referral pathways for emergencies before field visits.'},
+  {n:'Elder caregiver',g:'Care and health',b:'Informal',w:'Healing',v:'Compassion',s:'Mobility support, patience',d:'Supports ageing people with dignity and company.',c:'Check fall hazards, medication timing, and hydration daily.'},
+  {n:'Midwife',g:'Care and health',b:'Local',w:'Healing',v:'Courage',s:'Birth care, emergency response',d:'Supports safe birth for mother and child.',c:'Keep sterile kit and emergency transport plan ready before labour.'},
+  {n:'Teacher',g:'Teaching and learning',b:'Formal',w:'Craft & Sync',v:'Generosity',s:'Lesson design, feedback',d:'Helps others grow in knowledge and character.',c:'Check whether the quietest learner understood before moving on.'},
+  {n:'Peer learning facilitator',g:'Teaching and learning',b:'Emerging',w:'Craft & Sync',v:'Listening',s:'Questioning, group facilitation',d:'Helps groups learn together without a boss.',c:'Prevent one loud voice from dominating; rotate speaking turns.'},
+  {n:'Vocational trainer',g:'Teaching and learning',b:'Formal',w:'Craft & Sync',v:'Patience',s:'Demonstration, assessment',d:'Passes on hands-on skill with patience.',c:'Verify learner demonstrates safe tool handling before solo work.'},
+  {n:'Software developer',g:'Tech and data',b:'Formal',w:'Craft & Sync',v:'Precision',s:'Coding, testing, clear documentation',d:'Builds tools that others rely on.',c:'Test offline/low-bandwidth edge cases and data privacy before release.'},
+  {n:'Data steward',g:'Tech and data',b:'Emerging',w:'Craft & Sync',v:'Integrity',s:'Data quality, privacy practice',d:'Keeps community data accurate, private and useful.',c:'Audit consent records so personal data is never exposed or sold.'},
+  {n:'Cybersecurity analyst',g:'Tech and data',b:'Formal',w:'Craft & Sync',v:'Vigilance',s:'Threat analysis, incident response',d:'Protects people’s systems from attack.',c:'Maintain offline backups and test recovery drills regularly.'},
+  {n:'Driver',g:'Movement and transport',b:'Informal',w:'Craft & Sync',v:'Responsibility',s:'Safe driving, route planning',d:'Moves people and goods safely on the road.',c:'Pre-trip brake, tyre, and fatigue check before starting.'},
+  {n:'Mechanic',g:'Movement and transport',b:'Informal',w:'Craft & Sync',v:'Care',s:'Diagnostics, preventive maintenance',d:'Keeps vehicles safe and running.',c:'Torque-check critical bolts and test brakes before handover.'},
+  {n:'Transport planner',g:'Movement and transport',b:'Formal',w:'Craft & Sync',v:'Fairness',s:'Mapping, demand analysis',d:'Designs routes that connect people to work, learning and food.',c:'Verify accessibility for elders, disabled riders, and remote hamlets.'},
+  {n:'Quality inspector',g:'Quality and process',b:'Formal',w:'Craft & Sync',v:'Honesty',s:'Measurement, inspection',d:'Checks that work meets its written standard.',c:'Calibrate measuring tools and log defects without fear of blame.'},
+  {n:'Process engineer',g:'Quality and process',b:'Formal',w:'Craft & Sync',v:'Precision',s:'Poka-yoke, FMEA',d:'Designs work so that mistakes are hard to make.',c:'Walk the actual floor with workers before changing any workflow.'},
+  {n:'Safety officer',g:'Quality and process',b:'Formal',w:'Healing',v:'Vigilance',s:'Hazard analysis, drills',d:'Prevents accidents before they happen.',c:'Empower any worker to halt unsafe work immediately (Jidoka).'},
+  {n:'Artisan',g:'Arts and culture',b:'Local',w:'Craft & Sync',v:'Patience',s:'Hand craft, material knowledge',d:'Makes useful things with skill and beauty.',c:'Source non-toxic, sustainably harvested local materials.'},
+  {n:'Visual communicator',g:'Arts and culture',b:'Formal',w:'Craft & Sync',v:'Clarity',s:'Diagramming, layout',d:'Makes complex ideas easy to see.',c:'Test diagrams with non-experts to confirm zero jargon confusion.'},
+  {n:'Ecological restoration worker',g:'Ecology and repair',b:'Emerging',w:'Ecosystem',v:'Care',s:'Planting, monitoring',d:'Brings damaged land and water back to life.',c:'Match native species to local watershed and track 3-year survival.'},
+  {n:'Rainwater technician',g:'Ecology and repair',b:'Emerging',w:'Nourishing',v:'Foresight',s:'Site assessment, system building',d:'Captures and stores rain for homes and farms.',c:'Install first-flush diverters and mosquito-proof screens on all tanks.'},
+  {n:'Mediator',g:'Governance and peace',b:'Local',w:'Healing',v:'Fairness',s:'Active listening, facilitation',d:'Helps people in conflict find shared ground.',c:'Ensure both sides feel heard and safe before proposing agreements.'},
+  {n:'Community organiser',g:'Governance and peace',b:'Informal',w:'Craft & Sync',v:'Trust',s:'Meeting design, shared planning',d:'Helps neighbours plan and act together.',c:'Check that marginalized voices are invited and given equal time.'},
+  {n:'Right-to-repair technician',g:'Emerging',b:'Emerging',w:'Ecosystem',v:'Care',s:'Repair, clear documentation',d:'Extends the life of devices and cuts waste.',c:'Discharge capacitors safely and publish repair notes for others.'},
+  {n:'Climate adaptation planner',g:'Emerging',b:'Emerging',w:'Ecosystem',v:'Foresight',s:'Risk modelling, local knowledge',d:'Plans homes, farms and towns for heat, floods and drought.',c:'Cross-check climate models with local elder memory of extreme weather.'},
+  {n:'Circular economy designer',g:'Emerging',b:'Emerging',w:'Ecosystem',v:'Responsibility',s:'Material design, life-cycle thinking',d:'Designs products to be reused, repaired or recycled.',c:'Verify end-of-life disassembly so materials return cleanly to soil or craft.'},
+  {n:'Mistake-proofing designer',g:'Emerging',b:'Emerging',w:'Craft & Sync',v:'Precision',s:'Process mapping, poka-yoke',d:'Designs tasks so that errors are hard to make.',c:'Test poka-yoke under fatigue or low light to ensure it still works.'},
+  {n:'Failure-mode analyst',g:'Emerging',b:'Emerging',w:'Craft & Sync',v:'Foresight',s:'FMEA, risk scoring',d:'Finds how a system could fail and fixes the biggest risks first.',c:'Re-score risks after every near-miss or seasonal change.'},
+  {n:'Shared-movement companion',g:'Emerging',b:'Emerging',w:'Craft & Sync',v:'Trust',s:'Route sharing, community safety',d:'Helps people share rides, routes and skills across places.',c:'Confirm safety check-ins and clear meeting points for every shared trip.'},
+
+  // 10 New Integrated Ecosystem Roles
+  {n:'Bio-Mineral & Soil Remineralizer',g:'Ecology and repair',b:'Emerging',w:'Nourishing',v:'Humility',s:'Basalt dust, mycorrhizal inoculation',d:'Rebuilds living mineral cycles in depleted soils for nutrient-dense food.',c:'Test soil pH and trace minerals before applying rock dust.'},
+  {n:'Vertical Food-Forest Designer',g:'Farming and food',b:'Emerging',w:'Nourishing',v:'Wisdom',s:'7-layer stacking, rooftop trellises',d:'Designs space-saving vertical farms that stack food, shade, and fiber.',c:'Check structural roof load and gravity-water drainage before planting.'},
+  {n:'Organic Fiber & Bamboo Artisan',g:'Arts and culture',b:'Local',w:'Ecosystem',v:'Patience',s:'Hemp/bamboo processing, natural curing',d:'Crafts durable cloth, rope, and structures from grown organic fibers.',c:'Cure bamboo properly against borers and avoid toxic chemical treatments.'},
+  {n:'Disaster Resilience Planner',g:'Governance and peace',b:'Emerging',w:'Healing',v:'Vigilance',s:'All-hazards FMEA, buddy mapping',d:'Prepares neighbourhoods for floods, quakes, droughts, cyclones, and fires.',c:'Update the vulnerable-neighbour buddy list before every season.'},
+  {n:'Trauma & Mental Health Healer',g:'Care and health',b:'Local',w:'Healing',v:'Compassion',s:'Deep listening, nervous-system grounding',d:'Helps people release fear, grief, abuse, and chronic confusion safely.',c:'Maintain strict confidentiality, consent, and clear clinical referral links.'},
+  {n:'Accessibility & Gentle-Learning Companion',g:'Teaching and learning',b:'Emerging',w:'Healing',v:'Patience',s:'Visual micro-steps, shame-free pacing',d:'Walks beside tired, disabled, or overwhelmed learners so no one is left out.',c:'Never rush or shame; adapt the tool to the person, not the reverse.'},
+  {n:'Sum+Yog Community Synchronizer',g:'Governance and peace',b:'Emerging',w:'Craft & Sync',v:'Fairness',s:'Matching Sahyog + Sanyog, zero-waste sync',d:'Aligns local skills, shared movement, and seasonal needs into harmony.',c:'Prevent burnout by rotating roles and respecting fallow rest periods.'},
+  {n:'Regenerative Woodworker & Coppicer',g:'Trades',b:'Local',w:'Ecosystem',v:'Care',s:'Coppice harvesting, non-toxic joinery',d:'Harvests organic wood without killing trees and builds repairable goods.',c:'Follow seasonal sap cycles and plant two saplings for every stem taken.'},
+  {n:'Seed-Bank Keeper',g:'Farming and food',b:'Local',w:'Nourishing',v:'Foresight',s:'Heirloom seed saving, moisture control',d:'Preserves resilient local seeds and endangered craft knowledge for future Yugs.',c:'Test germination rates yearly and store duplicates in two safe locations.'},
+  {n:'Watershed Swale & Pond Builder',g:'Ecology and repair',b:'Local',w:'Ecosystem',v:'Foresight',s:'Contour surveying, earthworks',d:'Slows, spreads, and sinks rainwater into living earth to stop floods and droughts.',c:'Verify overflow spillways so heavy cloudbursts never breach earth bunds.'}
+];
+
+const GROUPS = ['All','Trades','Clean and sanitation','Farming and food','Care and health','Teaching and learning','Tech and data','Movement and transport','Quality and process','Arts and culture','Ecology and repair','Governance and peace','Emerging'];
+let fGroup = 'All', fBand = 'All', fWork = 'All';
+
+// Build Group Chips
+const groupFiltersEl = document.getElementById('groupFilters');
+groupFiltersEl.innerHTML = '<span class="filter-label">Group:</span>' + GROUPS.map(g =>
+  `<button class="pill-btn ${g==='All'?'active':''}" data-group="${g}">${g}</button>`
+).join('');
+
+groupFiltersEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  fGroup = b.dataset.group;
+  groupFiltersEl.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+  renderRoles();
+}));
+
+document.querySelectorAll('#bandFilters button').forEach(b => b.addEventListener('click', () => {
+  fBand = b.dataset.band;
+  document.querySelectorAll('#bandFilters button').forEach(x => x.classList.toggle('active', x === b));
+  renderRoles();
+}));
+
+document.querySelectorAll('#sacredFilters button').forEach(b => b.addEventListener('click', () => {
+  fWork = b.dataset.work;
+  document.querySelectorAll('#sacredFilters button').forEach(x => x.classList.toggle('active', x === b));
+  renderRoles();
+}));
+
+document.getElementById('roleSearch').addEventListener('input', renderRoles);
+
+function renderRoles() {
+  const q = document.getElementById('roleSearch').value.trim().toLowerCase();
+  const list = ROLES.filter(r => {
+    const okG = fGroup === 'All' || r.g === fGroup || (fGroup === 'Emerging' && r.b === 'Emerging');
+    const okB = fBand === 'All' || r.b === fBand;
+    const okW = fWork === 'All' || r.w === fWork;
+    const hay = `${r.n} ${r.g} ${r.b} ${r.w} ${r.v} ${r.s} ${r.d}`.toLowerCase();
+    return okG && okB && okW && (!q || hay.includes(q));
+  });
+
+  document.getElementById('roleCount').textContent = `Showing ${list.length} of ${ROLES.length} living roles`;
+  document.getElementById('rolesEmpty').style.display = list.length ? 'none' : 'block';
+  document.getElementById('rolesGrid').innerHTML = list.map(r => {
+    const idx = ROLES.indexOf(r);
+    return `
+      <article class="role-card" onclick="openRoleModal(${idx})" tabindex="0" role="button">
+        <div>
+          <div class="grp">${r.g} · ${r.b}</div>
+          <h4>${r.n}</h4>
+          <p>${r.d}</p>
+        </div>
+        <div class="meta-pills">
+          <span class="mpill v">${r.v}</span>
+          <span class="mpill s">${r.s}</span>
+          <span class="mpill w">${r.w}</span>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+// Seed Detail Modal
+const modal = document.getElementById('roleModal');
+function openRoleModal(idx) {
+  const r = ROLES[idx];
+  document.getElementById('mMeta').textContent = `${r.g} · ${r.b} Band · ${r.w}`;
+  document.getElementById('mTitle').textContent = r.n;
+  document.getElementById('mDesc').textContent = r.d;
+  document.getElementById('mDetails').innerHTML = `
+    <div class="seed-row"><div class="seed-k">Primary Virtue</div><div class="seed-v"><strong>${r.v}</strong> (Contested flag open: communities may propose a secondary virtue)</div></div>
+    <div class="seed-row"><div class="seed-k">Skill Loop</div><div class="seed-v">Learn <strong>${r.s}</strong> → Practise with feedback → Teach a companion → Measure → Repeat</div></div>
+    <div class="seed-row"><div class="seed-k">Proactive FMEA</div><div class="seed-v">${r.c}</div></div>
+    <div class="seed-row"><div class="seed-k">Harvest (Who Eats)</div><div class="seed-v">Serves local households and the commons through <strong>${r.w}</strong>; fair sharing ensures the vulnerable are never excluded.</div></div>
+    <div class="seed-row"><div class="seed-k">5-Min Gentle Entry</div><div class="seed-v">Spend 5 minutes observing a local practitioner of <strong>${r.n}</strong> with respect, and ask one question about how they keep people safe.</div></div>
+  `;
+  modal.classList.add('open');
+}
+document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+// Add New Role Form
+document.getElementById('addRoleForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const newRole = {
+    n: document.getElementById('fName').value.trim(),
+    g: document.getElementById('fGroup').value,
+    b: document.getElementById('fBand').value,
+    w: document.getElementById('fWork').value,
+    v: document.getElementById('fVirtue').value.trim(),
+    s: document.getElementById('fSkill').value.trim(),
+    d: document.getElementById('fDesc').value.trim(),
+    c: document.getElementById('fCheck').value.trim()
+  };
+  ROLES.unshift(newRole);
+  e.target.reset();
+  renderRoles();
+  showToast(`Planted "${newRole.n}" into the Canopy Atlas (${ROLES.length} roles)`);
+});
+
+// Copy JSON (iFrame-safe execCommand fallback)
+document.getElementById('copyJsonBtn').addEventListener('click', () => {
+  const ta = document.createElement('textarea');
+  ta.value = JSON.stringify(ROLES, null, 2);
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast(`Copied all ${ROLES.length} roles as JSON!`);
+  } catch (err) {
+    showToast('Unable to copy automatically — please copy from console.');
+  }
+  document.body.removeChild(ta);
+});
+
+renderRoles();
+</script>
+</body>
+</html>
